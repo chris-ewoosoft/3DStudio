@@ -1,0 +1,12 @@
+ID,Component,Version,ModuleOrAPI,Shader,Function,Owner,Evidence,Status,RequiredInput
+L01,Ứng dụng cũ,,,,Xử lý ảnh nha khoa 3D,,Mô tả của người dùng,PARTIAL,Tên sản phẩm và bản build có quyền chạy
+L02,Open Inventor SDK,,,,Xử lý ảnh 3D,,Người dùng xác nhận sử dụng Open Inventor,PARTIAL,Manifest SDK và phiên bản thư viện liên kết
+L03,CBCT và MPR,,,,Đọc DICOM và hiển thị lát cắt,,,UNVERIFIED,Danh sách module và quy tắc orientation
+L04,Volume rendering,,,,Hiển thị 3D và preset,,,UNVERIFIED,Pipeline GPU và danh sách shader tùy chỉnh nếu có
+L05,CPR,,,,Panorama và cross-section,,,UNVERIFIED,Quy tắc lấy mẫu cung và độ dày slab
+L06,Đo đạc,,,,Độ dài góc và diện tích,,,UNVERIFIED,Đơn vị và quy tắc đo trên từng view
+L07,Ống thần kinh,,,,Đường tâm và bán kính,,,UNVERIFIED,Quy tắc nội suy và biểu diễn bán kính
+L08,Implant,,,,Đặt implant và đo khoảng cách,,,UNVERIFIED,Trục mesh và định nghĩa khoảng cách
+L09,Phân đoạn,,,,Mask và bề mặt,,,UNVERIFIED,Hệ tọa độ và định dạng mask
+L10,Ghép scan,,,,Đăng ký scan với CBCT,,,UNVERIFIED,Đơn vị mesh và hướng transform
+L11,Lưu ca,,,,Đọc lại đối tượng và trạng thái,,,UNVERIFIED,Đặc tả phiên bản hoặc API đọc hợp lệ và ca khử định danh

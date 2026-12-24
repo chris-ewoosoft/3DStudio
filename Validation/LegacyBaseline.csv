@@ -1,0 +1,11 @@
+Metric,Criterion,CaseCode,AppBuild,Machine,Volume,Protocol,Unit,Value,Status,Blocker,RunEvidence
+ColdOpen,A11,,,REF,768³,median_5_cold,s,,NOT_RUN,NO_BUILD_OR_CASE,
+WarmOpen,,,,REF,768³,median_5_reopen,s,,NOT_RUN,NO_BUILD_OR_CASE,
+MPR,A12,,,REF,768³,median_30s,FPS,,NOT_RUN,NO_BUILD_OR_CASE,
+Rotate3D,A13,,,REF,768³,median_30s,FPS,,NOT_RUN,NO_BUILD_OR_CASE,
+CrossSection,A14,,,REF,768³,p95_100,ms,,NOT_RUN,NO_BUILD_OR_CASE,
+Panorama,A15,,,REF,768³,p95_100,ms,,NOT_RUN,NO_BUILD_OR_CASE,
+ImplantDrag,A16,,,REF,768³,p95_100,ms,,NOT_RUN,NO_BUILD_OR_CASE,
+WorkspaceSwitch,A17,,,REF,768³,p95_100,ms,,NOT_RUN,NO_BUILD_OR_CASE,
+PeakRAM,,,,REF,768³,peak_session,MiB,,NOT_RUN,NO_BUILD_OR_CASE,
+PeakVRAM,,,,REF,768³,peak_session,MiB,,NOT_RUN,NO_BUILD_OR_CASE,

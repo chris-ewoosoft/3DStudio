@@ -1,0 +1,31 @@
+# CMake / Slicer build products
+/build/
+/out/
+/TimStudioDental3D-build/
+/Slicer-build/
+/Slicer-build-Debug/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/CTestTestfile.cmake
+/Testing/
+
+# IDE and local-only configuration
+/.vs/
+/.idea/
+/CMakeUserPresets.json
+*.user
+*.suo
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.nox/
+.ruff_cache/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,16 @@
+metadata: {generated: "2026-12-21", source_spec: "Phạm vi xác nhận trong trao đổi 21/12/2026", target_plan: "plan.md"}
+summary: {total_requirements: 11, covered_requirements: 11, missing_requirements: 0, coverage_percentage: 100.0}
+requirements:
+  - {req_id: REQ-001, req_description: "Khảo sát", plan_mapping: {phase: Phase-1, items: [{item_id: "1.1"}]}}
+  - {req_id: REQ-002, req_description: "Ứng dụng riêng", plan_mapping: {phase: Phase-2, items: [{item_id: "2.1"}]}}
+  - {req_id: REQ-003, req_description: "Nhập ca", plan_mapping: {phase: Phase-2, items: [{item_id: "2.2"}]}}
+  - {req_id: REQ-004, req_description: "CBCT và MPR", plan_mapping: {phase: Phase-3, items: [{item_id: "3.1"}]}}
+  - {req_id: REQ-005, req_description: "Rendering", plan_mapping: {phase: Phase-3, items: [{item_id: "3.2"}]}}
+  - {req_id: REQ-006, req_description: "CPR", plan_mapping: {phase: Phase-4, items: [{item_id: "4.1"}]}}
+  - {req_id: REQ-007, req_description: "Lưu và phục hồi", plan_mapping: {phase: Phase-4, items: [{item_id: "4.2"}]}}
+  - {req_id: REQ-008, req_description: "Đo và ống thần kinh", plan_mapping: {phase: Phase-4, items: [{item_id: "4.3"}]}}
+  - {req_id: REQ-009, req_description: "Implant", plan_mapping: {phase: Phase-5, items: [{item_id: "5.1"}]}}
+  - {req_id: REQ-010, req_description: "Phân đoạn và ghép scan", plan_mapping: {phase: Phase-5, items: [{item_id: "5.2"}]}}
+  - {req_id: REQ-011, req_description: "Đánh giá nội bộ", plan_mapping: {phase: Phase-6, items: [{item_id: "6.1"}]}}
+missing_requirements: []
+orphan_plan_items: []
