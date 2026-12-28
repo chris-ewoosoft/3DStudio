@@ -22,11 +22,11 @@
 
 #include <ostream>
 
-#include "vtkDentalGeometryExport.h"
+#include "vtkDentalSupportExport.h"
 
 class vtkMatrix4x4;
 
-class VTK_DENTALGEOMETRY_EXPORT vtkDentalCoordinateService : public vtkObject
+class VTK_DENTAL_SUPPORT_EXPORT vtkDentalCoordinateService : public vtkObject
 {
 public:
   static vtkDentalCoordinateService* New();

@@ -1,9 +1,10 @@
 #include "vtkDentalCaseStore.h"
 
+#include "vtkDentalAtomicFileWriter.h"
+
 #include <vtkVersion.h>
 
 #include <algorithm>
-#include <cstdio>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
@@ -200,50 +201,16 @@ bool vtkDentalCaseStore::SaveManifest(const std::string& caseId,
   json << "}\n";
 
   const std::string finalPath = ManifestPath(caseId);
-  const std::string tmpPath = finalPath + ".tmp";
 
-  // Step 1: write temp file.
+  // Atomic write: tmp -> verify -> rename (shared helper).
+  vtkDentalAtomicFileWriter* writer = vtkDentalAtomicFileWriter::New();
+  const bool ok = writer->WriteAtomicText(finalPath, json.str());
+  if (!ok)
   {
-    std::ofstream out(tmpPath, std::ios::binary | std::ios::trunc);
-    if (!out)
-    {
-      this->LastErrorMessage = "Cannot open temp manifest for writing: " + tmpPath;
-      return false;
-    }
-    out << json.str();
-    out.close();
-    if (out.fail())
-    {
-      std::remove(tmpPath.c_str());
-      this->LastErrorMessage = "Write error on temp manifest.";
-      return false;
-    }
+    this->LastErrorMessage = writer->GetLastErrorMessage();
   }
-
-  // Step 2: verify by re-reading.
-  {
-    std::ifstream in(tmpPath, std::ios::binary);
-    std::ostringstream buffer;
-    buffer << in.rdbuf();
-    const std::string content = buffer.str();
-    if (content.find("\"formatVersion\"") == std::string::npos ||
-        content.find("\"caseId\"") == std::string::npos)
-    {
-      std::remove(tmpPath.c_str());
-      this->LastErrorMessage = "Temp manifest verification failed (incomplete content).";
-      return false;
-    }
-  }
-
-  // Step 3: atomic-ish replace.
-  std::remove(finalPath.c_str());
-  if (std::rename(tmpPath.c_str(), finalPath.c_str()) != 0)
-  {
-    std::remove(tmpPath.c_str());
-    this->LastErrorMessage = "Cannot rename temp manifest into place.";
-    return false;
-  }
-  return true;
+  writer->Delete();
+  return ok;
 }
 
 bool vtkDentalCaseStore::LoadManifest(const std::string& caseId,

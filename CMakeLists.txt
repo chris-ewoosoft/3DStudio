@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28.0)
 
-# Enable C++14
+# Enable C++17
 if(NOT DEFINED CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD 17)
 endif()
@@ -177,6 +177,9 @@ list(APPEND Slicer_EXTENSION_SOURCE_DIRS ${${extension_name}_SOURCE_DIR}/Modules
 #message(STATUS "Remote - ${extension_name} [OK]")
 #list(APPEND Slicer_EXTENSION_SOURCE_DIRS ${${extension_name}_SOURCE_DIR})
 
+
+# Add developer tools (legacy case converter; off by default, not packaged)
+add_subdirectory(Tools)
 
 # Add Slicer sources
 add_subdirectory(${slicersources_SOURCE_DIR} ${slicersources_BINARY_DIR})

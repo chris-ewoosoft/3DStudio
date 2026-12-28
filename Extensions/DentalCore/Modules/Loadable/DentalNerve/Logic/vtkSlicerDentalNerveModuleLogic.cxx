@@ -1,10 +1,11 @@
 #include "vtkSlicerDentalNerveModuleLogic.h"
 
+#include "vtkDentalAtomicFileWriter.h"
+
 #include <vtkMath.h>
 
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
 #include <fstream>
 #include <sstream>
 
@@ -170,42 +171,15 @@ bool vtkSlicerDentalNerveModuleLogic::Save(const std::string& path) const
   }
   json << "  ]\n}\n";
 
-  const std::string tmp = path + ".tmp";
+  // Atomic write: tmp -> verify -> rename (shared helper).
+  vtkDentalAtomicFileWriter* writer = vtkDentalAtomicFileWriter::New();
+  const bool ok = writer->WriteAtomicText(path, json.str());
+  if (!ok)
   {
-    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
-    if (!out)
-    {
-      this->LastErrorMessage = "Cannot open temporary file: " + tmp;
-      return false;
-    }
-    out << json.str();
-    out.flush();
-    if (!out)
-    {
-      this->LastErrorMessage = "Write failed: " + tmp;
-      std::remove(tmp.c_str());
-      return false;
-    }
+    this->LastErrorMessage = writer->GetLastErrorMessage();
   }
-  {
-    std::ifstream in(tmp, std::ios::binary);
-    std::ostringstream back;
-    back << in.rdbuf();
-    if (back.str() != json.str())
-    {
-      this->LastErrorMessage = "Verification failed for: " + tmp;
-      std::remove(tmp.c_str());
-      return false;
-    }
-  }
-  std::remove(path.c_str());
-  if (std::rename(tmp.c_str(), path.c_str()) != 0)
-  {
-    this->LastErrorMessage = "Rename failed: " + tmp + " -> " + path;
-    std::remove(tmp.c_str());
-    return false;
-  }
-  return true;
+  writer->Delete();
+  return ok;
 }
 
 //----------------------------------------------------------------------------

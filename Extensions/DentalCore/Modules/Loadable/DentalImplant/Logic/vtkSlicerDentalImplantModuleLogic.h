@@ -8,9 +8,9 @@
  *  - Placement is expressed as ONE standard transform (4x4 RAS) that is
  *    reused consistently across MPR, CPR and 3D views (T024 requirement).
  *
- * Full catalog loading from authorized sources and undo/redo integration are
- * deferred to Phase 5 implementation tasks; this logic provides the data
- * model and validation used by those tasks.
+ * Catalog validation and placement transform helpers are implemented here;
+ * undo/redo integration and JSON persistence live in
+ * vtkSlicerDentalImplantPlacementController (same directory).
  */
 
 #ifndef vtkSlicerDentalImplantModuleLogic_h

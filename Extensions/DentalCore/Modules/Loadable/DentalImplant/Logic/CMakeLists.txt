@@ -22,5 +22,5 @@ SlicerMacroBuildModuleLogic(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT_DIRECTIVE}
   INCLUDE_DIRECTORIES ${${KIT}_INCLUDE_DIRECTORIES}
   SRCS ${${KIT}_SRCS}
-  TARGET_LIBRARIES vtkDentalGeometry vtkDentalIO
+  TARGET_LIBRARIES vtkDentalGeometry vtkDentalIO vtkDentalSupport
   )

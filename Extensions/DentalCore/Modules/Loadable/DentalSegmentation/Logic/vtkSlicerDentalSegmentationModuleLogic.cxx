@@ -1,5 +1,7 @@
 #include "vtkSlicerDentalSegmentationModuleLogic.h"
 
+#include "vtkDentalAtomicFileWriter.h"
+
 #include <vtkMath.h>
 #include <vtkNew.h>
 #include <vtkImageData.h>
@@ -8,9 +10,9 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <vector>
 
 vtkStandardNewMacro(vtkSlicerDentalSegmentationModuleLogic);
 
@@ -164,37 +166,30 @@ bool vtkSlicerDentalSegmentationModuleLogic::SaveMask(
     this->LastErrorMessage = "Invalid inputs for mask save.";
     return false;
   }
-  const std::string tmp = path + ".tmp";
-  std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
-  if (!out)
-  {
-    this->LastErrorMessage = "Cannot open temporary file: " + tmp;
-    return false;
-  }
   // Header: magic, version, dims, spacing, origin, ijkToRAS, then voxels.
+  // Build the complete byte buffer in memory, then write it atomically.
   const char magic[8] = { 'T', 'S', 'D', 'M', 'A', 'S', 'K', '1' };
-  out.write(magic, 8);
-  out.write(reinterpret_cast<const char*>(dims), sizeof(int) * 3);
-  out.write(reinterpret_cast<const char*>(spacing), sizeof(double) * 3);
-  out.write(reinterpret_cast<const char*>(originRAS), sizeof(double) * 3);
-  out.write(reinterpret_cast<const char*>(ijkToRAS), sizeof(double) * 16);
-  out.write(reinterpret_cast<const char*>(labelMap.data()),
-            static_cast<std::streamsize>(labelMap.size()));
-  out.flush();
-  if (!out)
+  std::vector<char> bytes;
+  bytes.reserve(8 + sizeof(int) * 3 + sizeof(double) * (3 + 3 + 16) + labelMap.size());
+  bytes.insert(bytes.end(), magic, magic + 8);
+  const char* dimsBytes = reinterpret_cast<const char*>(dims);
+  bytes.insert(bytes.end(), dimsBytes, dimsBytes + sizeof(int) * 3);
+  const char* spacingBytes = reinterpret_cast<const char*>(spacing);
+  bytes.insert(bytes.end(), spacingBytes, spacingBytes + sizeof(double) * 3);
+  const char* originBytes = reinterpret_cast<const char*>(originRAS);
+  bytes.insert(bytes.end(), originBytes, originBytes + sizeof(double) * 3);
+  const char* transformBytes = reinterpret_cast<const char*>(ijkToRAS);
+  bytes.insert(bytes.end(), transformBytes, transformBytes + sizeof(double) * 16);
+  bytes.insert(bytes.end(), labelMap.begin(), labelMap.end());
+
+  vtkDentalAtomicFileWriter* writer = vtkDentalAtomicFileWriter::New();
+  const bool ok = writer->WriteAtomic(path, bytes);
+  if (!ok)
   {
-    this->LastErrorMessage = "Mask write failed: " + tmp;
-    std::remove(tmp.c_str());
-    return false;
+    this->LastErrorMessage = writer->GetLastErrorMessage();
   }
-  std::remove(path.c_str());
-  if (std::rename(tmp.c_str(), path.c_str()) != 0)
-  {
-    this->LastErrorMessage = "Mask rename failed: " + path;
-    std::remove(tmp.c_str());
-    return false;
-  }
-  return true;
+  writer->Delete();
+  return ok;
 }
 
 //----------------------------------------------------------------------------
