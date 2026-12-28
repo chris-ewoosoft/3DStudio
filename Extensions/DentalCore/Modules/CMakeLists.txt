@@ -1,0 +1,3 @@
+# TimStudio Dental 3D - loadable module logic libraries.
+add_subdirectory(Loadable/DentalDICOM/Logic)
+add_subdirectory(Loadable/DentalViewer/Logic)

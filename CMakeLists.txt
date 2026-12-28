@@ -144,6 +144,9 @@ set(Slicer_EXTENSION_SOURCE_DIRS
   #${TimStudioDental3D_SOURCE_DIR}/Modules/CLI/MyCLIModule
   #${TimStudioDental3D_SOURCE_DIR}/Modules/Loadable/MyLoadableModule
   ${TimStudioDental3D_SOURCE_DIR}/Modules/Scripted/Home
+  # Phase 3: DentalCore extension - C++ logic libraries (DentalGeometry,
+  # DentalRendering) and loadable module logic (DentalDICOM, DentalViewer).
+  ${TimStudioDental3D_SOURCE_DIR}/Extensions/DentalCore
   )
 
 # Add remote extension source directories

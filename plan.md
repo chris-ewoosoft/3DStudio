@@ -72,9 +72,15 @@ Mỗi dòng có người phụ trách, tệp đích và kết quả phải kiể
 ### 2.1 — Ứng dụng độc lập · tuần 1–2 · REQ-002
 
 - **Tiến độ 21/12/2026:** scaffold sinh từ Kitware template; pin Slicer `v5.12.4` và SlicerCustomAppUtilities SHA; preset VS2022 x64 Release xác thực. SuperBuild configure thành công với `Slicer_BUILD_WEBENGINE_SUPPORT=OFF` (module không có trong máy Qt và không thuộc MVP). Full build đang chạy ở `E:\TimStudio-build`; chưa xác nhận app compile hoặc launch. Window title/brand label đã tùy biến. CPack metadata có scaffold, nhưng package và cài đặt máy sạch chưa kiểm tra.
-- [ ] T004 [P] [Plan:2.1] Trưởng kỹ thuật: tạo dự án từ template, pin revision và preset tại `CMakeLists.txt` và `CMakePresets.json`; hoàn tất sau khi full Release build thành công.
-- [ ] T005 [Plan:2.1] Qt: tùy biến `Applications/TimStudioDental3DApp/qTimStudioDental3DAppMainWindow.cxx` với thương hiệu TimStudio; nghiệm thu title, layout MPR + 3D khi ứng dụng chạy.
-- [ ] T006 [Plan:2.1] Tích hợp: cấu hình `Packaging/TimStudio.cmake`; nghiệm thu package và launcher trên máy không có Open Inventor, Qt hoặc Visual Studio.
+- **Cập nhật 25/12/2026 — full Release build thành công, app compile và launch xác nhận:**
+  - Nguyên nhân treo build: cây build được tạo khi ổ đĩa còn là `S:\`, sau đó chuyển sang `E:\TimStudio-build` để giải phóng dung lượng; cache, 723 tệp `.vcxproj`, 1812 tệp `.cmake` và các launcher `.ini` còn trỏ `S:\`. Đã sửa toàn bộ đường dẫn về `E:/TimStudio-build/`. Đây là rủi ro tái hiện: không đổi vị trí thư mục build sau khi configure, hoặc reconfigure từ đầu nếu bắt buộc đổi.
+  - App build Release thành công: `bin\Release\TimStudioDental3D.exe` (launcher) + `qTimStudioDental3DApp.dll`, module Home (scripted) và toàn bộ qt-loadable modules cần cho MVP (Volumes, VolumeRendering, Markups, Segmentations, DICOM...) đều đã biên dịch.
+  - Launch kiểm chứng: `TimStudioDental3D.exe` chạy, tiến trình ổn định >35 giây, Responding=true, không crash. Chưa nghiệm thu visual title/layout MPR+3D (cần màn hình tương tác — T005 còn mở).
+  - `ALL_BUILD` còn lỗi MSB3491 (giới hạn đường dẫn 260 ký tự) ở các tệp `.tlog` autogen của module VolumeRendering SubjectHierarchyPlugins PythonQt; không chặn app MVP. Khuyến nghị: bật `LongPathsEnabled` hoặc build theo target thay vì ALL_BUILD; cần ghi vào hồ sơ trước khi đóng Phase 1.
+  - T006 (package CPack + kiểm tra máy sạch) chưa làm — bước tiếp theo của Phase 2.
+- [ ] T004 [P] [Plan:2.1] Trưởng kỹ thuật: tạo dự án từ template, pin revision và preset tại `CMakeLists.txt` và `CMakePresets.json`; **đạt 25/12/2026 — full Release build thành công tại `E:\TimStudio-build\Slicer-build`, launcher `TimStudioDental3D.exe` sinh đúng tên và chạy được. Chờ nghiệm thu chính thức của trưởng kỹ thuật.**
+- [ ] T005 [Plan:2.1] Qt: tùy biến `Applications/TimStudioDental3DApp/qTimStudioDental3DAppMainWindow.cxx` với thương hiệu TimStudio; **code đã có brand label "TimStudio Dental 3D" trên PanelDockWidget, icon và About dialog tùy biến; tiến trình launch xác nhận chạy ổn định. Còn thiếu: nghiệm thu visual title + layout MPR + 3D trên màn hình thật.**
+- [ ] T006 [Plan:2.1] Tích hợp: cấu hình `Packaging/TimStudio.cmake`; nghiệm thu package và launcher trên máy không có Open Inventor, Qt hoặc Visual Studio. **Chưa bắt đầu — CPack package chưa được tạo và kiểm tra.**
 
 ### 2.2 — Đọc ca cũ, chạy song song · tuần 1–6, 7–22 và 23–40 · REQ-003
 
@@ -84,13 +90,12 @@ Mỗi dòng có người phụ trách, tệp đích và kết quả phải kiể
 
 ### 3.1 — CBCT và MPR · tuần 3, hoàn thiện tuần 7–10 · REQ-004
 
-- [ ] T010 [Plan:3.1] Hình học: triển khai `Libraries/DentalGeometry/CoordinateService.cxx` cho IJK/LPS/RAS, spacing, origin, direction; đối chiếu phantom nghiêng và voxel không đẳng hướng.
+- [ ] T010 [Plan:3.1] Hình học: triển khai `Libraries/DentalGeometry/CoordinateService.cxx` cho IJK/LPS/RAS, spacing, origin, direction; đối chiếu phantom nghiêng và voxel không đẳng hướng. **Tiến độ 28/12/2026: code skeleton đã viết tại `Extensions/DentalCore/Libraries/DentalGeometry/vtkDentalCoordinateService.{h,cxx}` kèm unit test `Testing/vtkDentalCoordinateServiceTest.cxx` (identity, nghiêng 90°, anisotropic 0.4/0.3, round-trip, validate spacing/direction). Chưa build/chạy test — chờ superbuild hoàn tất để biên dịch DentalCore.**
 - [ ] T011 [Plan:3.1] Dữ liệu: tích hợp chọn series tại `Modules/Loadable/DentalDICOM/SeriesLoader.cxx`; báo lát thiếu, hướng không nhất quán và dữ liệu không hỗ trợ.
 - [ ] T012 [Plan:3.1] Qt: kết nối `Modules/Loadable/DentalViewer/MprController.cxx` với Slice Logic, crosshair, W/L, zoom, lát xiên và slab; xác nhận cùng mốc trên ba view sau reorientation.
-
 ### 3.2 — Rendering và quyết định PoC · tuần 4–6, hoàn thiện tuần 7–12 · REQ-005
 
-- [ ] T013 [Plan:3.2] VTK: dùng Slicer Volume Rendering tại `Libraries/DentalRendering/VolumeController.cxx`, hỗ trợ preset xương/răng, ROI, clipping, chất lượng tương tác và tĩnh; báo khi thiếu VRAM.
+- [ ] T013 [Plan:3.2] VTK: dùng Slicer Volume Rendering tại `Libraries/DentalRendering/VolumeController.cxx`, hỗ trợ preset xương/răng, ROI, clipping, chất lượng tương tác và tĩnh; báo khi thiếu VRAM. **Tiến độ 28/12/2026: skeleton `Extensions/DentalCore/Libraries/DentalRendering/vtkDentalVolumeController.{h,cxx}` đã viết (preset Bone/Tooth, ROI RAS, clipping planes, chế độ Interactive/Static, ước lượng VRAM MiB). Chưa nối MRML display node và chưa build.**
 - [ ] T014 [Plan:3.2] QA: sau bản thử T006, T008, T012, T013, T016, ghi `Validation/PoCDecision.csv` gồm kết quả từng tiêu chí, chênh lệch với T003, mục bị chặn, người duyệt và hạn xử lý.
 
 ### 4.1 — Panorama và cross-section · tuần 5–6, hoàn thiện tuần 11–16 · REQ-006
