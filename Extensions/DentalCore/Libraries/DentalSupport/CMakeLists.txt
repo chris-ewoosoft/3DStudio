@@ -14,6 +14,7 @@ set(${KIT}_SRCS
   vtkDentalCoordinateService.h
   vtkDentalJsonFileIO.cxx
   vtkDentalJsonFileIO.h
+  vtkDentalJsonFields.h
   )
 
 #-----------------------------------------------------------------------------

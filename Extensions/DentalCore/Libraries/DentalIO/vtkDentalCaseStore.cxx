@@ -1,6 +1,7 @@
 #include "vtkDentalCaseStore.h"
 
 #include "vtkDentalAtomicFileWriter.h"
+#include "vtkDentalJsonFields.h"
 
 #include <vtkVersion.h>
 
@@ -35,66 +36,8 @@ std::string EscapeJson(const std::string& s)
   return out;
 }
 
-// Minimal JSON string-field extractor (no external dependency).
-bool ExtractStringField(const std::string& json, const std::string& key, std::string& value)
-{
-  const std::string pat = "\"" + key + "\"";
-  const size_t k = json.find(pat);
-  if (json.npos == k) { return false; }
-  size_t p = json.find(':', k);
-  if (json.npos == p) { return false; }
-  ++p;
-  while (p < json.size() && (json[p] == ' ' || json[p] == '\t')) { ++p; }
-  if (p >= json.size() || json[p] != '"') { return false; }
-  ++p;
-  std::string acc;
-  while (p < json.size() && json[p] != '"')
-  {
-    if (json[p] == '\\' && p + 1 < json.size())
-    {
-      ++p;
-      switch (json[p])
-      {
-      case 'n': acc += '\n'; break;
-      case 'r': acc += '\r'; break;
-      case 't': acc += '\t'; break;
-      default: acc += json[p];
-      }
-    }
-    else
-    {
-      acc += json[p];
-    }
-    ++p;
-  }
-  value = acc;
-  return true;
-}
-
-bool ExtractDoubleArray(const std::string& json, const std::string& key, std::vector<double>& values)
-{
-  const std::string pat = "\"" + key + "\"";
-  const size_t k = json.find(pat);
-  if (json.npos == k) { return false; }
-  size_t p = json.find('[', k);
-  if (json.npos == p) { return false; }
-  ++p;
-  const size_t end = json.find(']', p);
-  if (json.npos == end) { return false; }
-  const std::string body = json.substr(p, end - p);
-  std::istringstream ss(body);
-  std::string token;
-  values.clear();
-  while (std::getline(ss, token, ','))
-  {
-    // trim
-    size_t b = token.find_first_not_of(" \t\r\n");
-    size_t e = token.find_last_not_of(" \t\r\n");
-    if (b == std::string::npos) { continue; }
-    values.push_back(std::stod(token.substr(b, e - b + 1)));
-  }
-  return !values.empty();
-}
+using vtkDentalJsonFields::ExtractDoubleArray;
+using vtkDentalJsonFields::ExtractStringField;
 }
 
 vtkDentalCaseStore::vtkDentalCaseStore()
@@ -275,29 +218,13 @@ bool vtkDentalCaseStore::LoadManifest(const std::string& caseId,
 
   // formatVersion: extract integer.
   {
-    const std::string pat = "\"formatVersion\"";
-    const size_t k = json.find(pat);
-    if (json.npos == k)
+    int formatVersionValue = 0;
+    if (!vtkDentalJsonFields::ExtractIntField(json, "formatVersion", formatVersionValue))
     {
-      this->LastErrorMessage = "Manifest missing formatVersion.";
+      this->LastErrorMessage = "Manifest missing or malformed formatVersion.";
       return false;
     }
-    size_t p = json.find(':', k);
-    if (json.npos == p)
-    {
-      this->LastErrorMessage = "Malformed formatVersion.";
-      return false;
-    }
-    ++p;
-    try
-    {
-      formatVersion = std::stoi(json.substr(p));
-    }
-    catch (...)
-    {
-      this->LastErrorMessage = "Malformed formatVersion value.";
-      return false;
-    }
+    formatVersion = formatVersionValue;
     if (formatVersion > CurrentFormatVersion)
     {
       this->LastErrorMessage = "Manifest format version " + std::to_string(formatVersion) +

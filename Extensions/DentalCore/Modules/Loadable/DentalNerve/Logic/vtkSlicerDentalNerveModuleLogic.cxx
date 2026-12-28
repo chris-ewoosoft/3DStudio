@@ -1,6 +1,7 @@
 #include "vtkSlicerDentalNerveModuleLogic.h"
 
 #include "vtkDentalAtomicFileWriter.h"
+#include "vtkDentalJsonFields.h"
 
 #include <vtkMath.h>
 
@@ -228,29 +229,10 @@ bool vtkSlicerDentalNerveModuleLogic::Load(const std::string& path)
     const std::string obj = arr.substr(objStart, objEnd - objStart + 1);
     PathPoint p = {};
     double x = 0, y = 0, z = 0, r = 0;
-    auto num = [&](const char* key, double& out) -> bool {
-      const std::string pat = std::string("\"") + key + "\"";
-      size_t pos = obj.find(pat);
-      if (pos == std::string::npos)
-      {
-        return false;
-      }
-      pos = obj.find(':', pos);
-      if (pos == std::string::npos)
-      {
-        return false;
-      }
-      try
-      {
-        out = std::stod(obj.substr(pos + 1));
-        return true;
-      }
-      catch (const std::exception&)
-      {
-        return false;
-      }
-    };
-    if (num("x", x) && num("y", y) && num("z", z) && num("radiusMM", r))
+    if (vtkDentalJsonFields::ExtractNumberField(obj, "x", x) &&
+        vtkDentalJsonFields::ExtractNumberField(obj, "y", y) &&
+        vtkDentalJsonFields::ExtractNumberField(obj, "z", z) &&
+        vtkDentalJsonFields::ExtractNumberField(obj, "radiusMM", r))
     {
       p.PositionRAS[0] = x;
       p.PositionRAS[1] = y;

@@ -1,6 +1,7 @@
 #include "vtkSlicerDentalImplantPlacementController.h"
 
 #include "vtkDentalAtomicFileWriter.h"
+#include "vtkDentalJsonFields.h"
 
 #include <vtkNew.h>
 
@@ -35,57 +36,8 @@ std::string JsonEscape(const std::string& s)
   return out;
 }
 
-// Minimal JSON string field extraction (flat objects only).
-bool ExtractStringField(const std::string& json, const std::string& key, std::string& value)
-{
-  const std::string pat = "\"" + key + "\"";
-  size_t pos = json.find(pat);
-  if (pos == std::string::npos)
-  {
-    return false;
-  }
-  pos = json.find(':', pos);
-  if (pos == std::string::npos)
-  {
-    return false;
-  }
-  pos = json.find('"', pos);
-  if (pos == std::string::npos)
-  {
-    return false;
-  }
-  const size_t end = json.find('"', pos + 1);
-  if (end == std::string::npos)
-  {
-    return false;
-  }
-  value = json.substr(pos + 1, end - pos - 1);
-  return true;
-}
-
-bool ExtractNumberField(const std::string& json, const std::string& key, double& value)
-{
-  const std::string pat = "\"" + key + "\"";
-  size_t pos = json.find(pat);
-  if (pos == std::string::npos)
-  {
-    return false;
-  }
-  pos = json.find(':', pos);
-  if (pos == std::string::npos)
-  {
-    return false;
-  }
-  try
-  {
-    value = std::stod(json.substr(pos + 1));
-  }
-  catch (const std::exception&)
-  {
-    return false;
-  }
-  return true;
-}
+using vtkDentalJsonFields::ExtractNumberField;
+using vtkDentalJsonFields::ExtractStringField;
 }
 
 //----------------------------------------------------------------------------

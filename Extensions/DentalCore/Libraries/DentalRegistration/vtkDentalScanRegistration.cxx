@@ -60,9 +60,7 @@ void vtkDentalScanRegistration::AddIndependentFiducial(const double moving[3], c
 }
 
 //----------------------------------------------------------------------------
-bool vtkDentalScanRegistration::LandmarkAlign(const std::vector<double>& /*moving*/,
-                                              const std::vector<double>& /*fixed*/,
-                                              const std::vector<double>& movingPairs,
+bool vtkDentalScanRegistration::LandmarkAlign(const std::vector<double>& movingPairs,
                                               const std::vector<double>& fixedPairs,
                                               double transform[16])
 {
@@ -233,11 +231,9 @@ void vtkDentalScanRegistration::ICPStep(const std::vector<double>& moving,
     // Rigid update from the correspondences (centroid + Kabsch without SVD:
     // reuse the quaternion path through LandmarkAlign on the pairs).
     double update[16];
-    std::vector<double> identityMoving(pairsMoving.begin(), pairsMoving.end());
-    // LandmarkAlign expects (moving, fixed, movingPairs, fixedPairs); the
-    // moved points already correspond to fixed points, so aligning the
+    // The moved points already correspond to fixed points, so aligning the
     // moved set onto the fixed set yields the incremental transform.
-    if (this->LandmarkAlign(moved, fixed, pairsMoving, pairsFixed, update))
+    if (this->LandmarkAlign(pairsMoving, pairsFixed, update))
     {
       // Compose: transform = update * transform.
       double composed[16];
@@ -292,8 +288,7 @@ bool vtkDentalScanRegistration::Register(double resultingTransform[16])
     this->OriginalTransform[i] = resultingTransform[i];
   }
 
-  if (!this->LandmarkAlign(this->MovingPoints, this->FixedPoints,
-                           this->LandmarkMoving, this->LandmarkFixed, resultingTransform))
+  if (!this->LandmarkAlign(this->LandmarkMoving, this->LandmarkFixed, resultingTransform))
   {
     return false;
   }

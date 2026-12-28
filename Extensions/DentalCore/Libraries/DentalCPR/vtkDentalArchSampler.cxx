@@ -130,6 +130,7 @@ bool vtkDentalArchSampler::ValidateArch(std::string& errorString)
 void vtkDentalArchSampler::ResetSpline()
 {
   this->ArchLength = 0.0;
+  this->ArcLengthTable.clear();
 }
 
 bool vtkDentalArchSampler::BuildSpline()
@@ -143,6 +144,9 @@ bool vtkDentalArchSampler::BuildSpline()
     this->LastErrorMessage = "Arch has no segments.";
     return false;
   }
+  // ArcLengthTable[k] holds the cumulative arc length (mm) at parameter
+  // u_k = k / ArcLengthTableSize, for k = 0..ArcLengthTableSize.
+  this->ArchLengthTable.assign(static_cast<size_t>(ArcLengthTableSize) + 1, 0.0);
   this->ArchLength = 0.0;
   double prevPoint[3];
   this->EvaluateSpline(0.0, prevPoint, nullptr);
@@ -155,6 +159,7 @@ bool vtkDentalArchSampler::BuildSpline()
     const double dy = p[1] - prevPoint[1];
     const double dz = p[2] - prevPoint[2];
     this->ArchLength += std::sqrt(dx * dx + dy * dy + dz * dz);
+    this->ArcLengthTable[static_cast<size_t>(k)] = this->ArchLength;
     prevPoint[0] = p[0];
     prevPoint[1] = p[1];
     prevPoint[2] = p[2];
@@ -259,29 +264,17 @@ double vtkDentalArchSampler::ArcLengthAt(double u) const
   {
     return this->ArchLength;
   }
+  if (this->ArcLengthTable.empty())
+  {
+    return 0.0;
+  }
+  // O(1) lookup: linear interpolation between the two nearest table entries.
   const double pos = u * ArcLengthTableSize;
   const int idx = static_cast<int>(pos);
   const double frac = pos - idx;
-  // Recompute partial arc length up to idx (cheap enough for 512 entries).
-  const int segments = static_cast<int>(this->ControlPoints.size() / 3) - 1;
-  double total = 0.0;
-  double prevPoint[3];
-  this->EvaluateSpline(0.0, prevPoint, nullptr);
-  for (int k = 1; k <= idx; ++k)
-  {
-    const double uu = static_cast<double>(k) / ArcLengthTableSize;
-    double p[3], t[3];
-    this->EvaluateSpline(uu, p, t);
-    const double dx = p[0] - prevPoint[0];
-    const double dy = p[1] - prevPoint[1];
-    const double dz = p[2] - prevPoint[2];
-    total += std::sqrt(dx * dx + dy * dy + dz * dz);
-    prevPoint[0] = p[0];
-    prevPoint[1] = p[1];
-    prevPoint[2] = p[2];
-  }
-  (void)segments;
-  return total + frac * (this->ArchLength - total) / static_cast<double>(ArcLengthTableSize - idx);
+  const double total = this->ArcLengthTable[static_cast<size_t>(idx)];
+  const double next = this->ArcLengthTable[static_cast<size_t>(idx + 1)];
+  return total + frac * (next - total);
 }
 
 int vtkDentalArchSampler::SampleArch(double stepMm, double thicknessMm,

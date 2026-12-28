@@ -63,9 +63,10 @@ protected:
   vtkDentalScanRegistration();
   ~vtkDentalScanRegistration() override;
 
-  /// Landmark-based rigid alignment (centroid + Kabsch). Writes a 4x4 matrix.
-  bool LandmarkAlign(const std::vector<double>& moving, const std::vector<double>& fixed,
-                     const std::vector<double>& movingPairs, const std::vector<double>& fixedPairs,
+  /// Landmark-based rigid alignment (centroid + Kabsch quaternion) from
+  /// paired points only. Writes a 4x4 matrix; requires >= 3 pairs.
+  bool LandmarkAlign(const std::vector<double>& movingPairs,
+                     const std::vector<double>& fixedPairs,
                      double transform[16]);
 
   /// One ICP iteration step: nearest-point correspondence + Kabsch update.

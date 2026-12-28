@@ -68,6 +68,9 @@ protected:
   int SampleResolution;
   double ArchLength;
   std::vector<double> ControlPoints; // xyz triplets
+  // Cumulative arc length (mm) at uniform parameter u_k = k / (ArcLengthTableSize - 1),
+  // built once in BuildSpline() so ArcLengthAt() is O(1) instead of O(n) per call.
+  std::vector<double> ArcLengthTable;
   std::string LastErrorMessage;
 
   // Internal spline helpers (Catmull-Rom over control points).
