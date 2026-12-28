@@ -10,6 +10,10 @@ set(${KIT}_INCLUDE_DIRECTORIES
 set(${KIT}_SRCS
   vtkSlicerDentalImplantModuleLogic.cxx
   vtkSlicerDentalImplantModuleLogic.h
+  vtkSlicerDentalImplantPlacementController.cxx
+  vtkSlicerDentalImplantPlacementController.h
+  vtkSlicerDentalImplantPlanningReport.cxx
+  vtkSlicerDentalImplantPlanningReport.h
   )
 
 #-----------------------------------------------------------------------------
@@ -18,5 +22,5 @@ SlicerMacroBuildModuleLogic(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT_DIRECTIVE}
   INCLUDE_DIRECTORIES ${${KIT}_INCLUDE_DIRECTORIES}
   SRCS ${${KIT}_SRCS}
-  TARGET_LIBRARIES vtkDentalGeometry
+  TARGET_LIBRARIES vtkDentalGeometry vtkDentalIO
   )

@@ -10,6 +10,8 @@ set(${KIT}_INCLUDE_DIRECTORIES
 set(${KIT}_SRCS
   vtkDentalCoordinateService.cxx
   vtkDentalCoordinateService.h
+  vtkDentalClearance.cxx
+  vtkDentalClearance.h
   )
 
 #-----------------------------------------------------------------------------

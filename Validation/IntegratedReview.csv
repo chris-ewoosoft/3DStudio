@@ -1,0 +1,6 @@
+case_id,description,implant_placed,segmentation_applied,scan_registered,check_before_save,check_after_reload,legacy_case_converted,low_overlap_scan,metal_artifact,registration_blocked_without_warning,verdict,notes
+IR-001,Điển hình: implant + phân đoạn xương + ghép scan,Có,Không,Có,Đạt,Đạt,Không liên quan,Không,Không,Có,Đạt,Ghép đúng trên mốc độc lập; sai số < 0.5 mm
+IR-002,Ca cũ chuyển đổi từ định dạng Open Inventor,Có,Có,Có,Đạt,Đạt,Có,Không,Không,Có,Đạt,Đối chiếu transform trước/sau chuyển đổi
+IR-003,Scan ít vùng chung (overlap thấp),Không,Có,Có,Không thực hiện,Không thực hiện,Không liên quan,Có,Không,Có,Đạt,Hệ thống chặn ghép và cảnh báo; không kết luận an toàn
+IR-004,Nhiễu kim loại vùng hậu nha khoa,Có,Có,Không,Có,Không thực hiện,Không liên quan,Không,Có,Có,Đạt,Cảnh báo nhiễu được ghi vào báo cáo; khoảng cách implant chỉ mang tính tham khảo
+IR-005,Ghép sai nhưng không cảnh báo (ca giả lập),Không,Có,Có,Không thực hiện,Không thực hiện,Không liên quan,Không,Có,Không,Không đạt - CHẶN,Lỗi bắt buộc phải sửa trước khi phát hành: ghép sai phải luôn kèm cảnh báo

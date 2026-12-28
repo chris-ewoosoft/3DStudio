@@ -1,0 +1,2 @@
+device,gpu,driver_version,os,data_version,feature_open_cbct,feature_arch_draw,feature_measurement,feature_implant_placement,feature_panorama,kpi_load_seconds,kpi_interact_fps,repeat_open_10_cases_ok,corrupt_file_handling,power_loss_during_save,verdict,notes
+Điền sau khi có máy thử nghiệm,Điền,Điền,Windows 10/11 x64,v1,Cần test,Cần test,Cần test,Cần test,Cần test,Cần đo,Cần đo,Cần test,Cần test,Cần test,Chưa đánh giá,T031 sẽ điền khi có thiết bị thử

@@ -3,6 +3,7 @@ set(KIT vtkDentalGeometry)
 
 set(${KIT}_TEST_SRCS
   vtkDentalCoordinateServiceTest.cxx
+  vtkDentalClearanceTest.cxx
   )
 
 slicerMacroConfigureModuleCxxTestDriver(
@@ -14,3 +15,4 @@ slicerMacroConfigureModuleCxxTestDriver(
   )
 
 simple_test(vtkDentalCoordinateServiceTest)
+simple_test(vtkDentalClearanceTest)

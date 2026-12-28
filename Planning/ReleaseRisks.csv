@@ -1,0 +1,7 @@
+risk_id,category,description,likelihood,impact,mitigation,status,owner,review_date
+RR-001,Kỹ thuật,Superbuild Slicer còn phụ thuộc stamp URL externals đã vá cục bộ; máy build sạch có thể fail,Trung bình,Cao,Giữ nguyên cache tarball cục bộ + tài liệu hóa bước vá; kiểm tra lại trên máy sạch trước phát hành,Đang theo dõi,Dev,2026-12-28
+RR-002,Kỹ thuật,Chưa có kiểm thử tự động trên geometry implant thật (chỉ unit test hình học),Cao,Cao,Thu thập mẫu CBCT thử nghiệm + đối chiếu với kết quả Open Inventor cũ,truy cập dữ liệu,Đang theo dõi,QA,2026-12-28
+RR-003,Pháp lý,Sản phẩm xử lý dữ liệu bệnh nhân (CBCT) - cần rà quy định bảo vệ dữ liệu và phân phối,Chưa đánh giá,Cao,Rà quyền phân phối + quy định thị trường trước khi ký duyệt (T032),Mở,Chủ sản phẩm,2026-12-28
+RR-004,Sử dụng,Người dùng có thể hiểu nhầm báo cáo clearance là kết luận lâm sàng,Trung bình,Cao,Báo cáo luôn ghi rõ NOT EVALUATED và không kết luận an toàn khi thiếu dữ liệu,Đã giảm thiểu trong code,Dev,2026-12-28
+RR-005,Vận hành,Ghép scan sai có thể âm thầm nếu không có mốc độc lập,Trung bình,Cao,Bắt buộc đo sai số trên mốc độc lập + chặn khi overlap thấp (T029/T030),Đã thiết kế,Dev,2026-12-28
+RR-006,Kỹ thuật,Hiệu năng CPR/MPR trên GPU yếu (GTX 1660) chưa đo,Chưa đánh giá,Trung bình,Đo KPI trên ma trận thiết bị (T031),Mở,QA,2026-12-28

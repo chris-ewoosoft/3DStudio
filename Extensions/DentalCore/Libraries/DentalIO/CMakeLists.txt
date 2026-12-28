@@ -10,6 +10,8 @@ set(${KIT}_INCLUDE_DIRECTORIES
 set(${KIT}_SRCS
   vtkDentalCaseStore.cxx
   vtkDentalCaseStore.h
+  vtkDentalScanReader.cxx
+  vtkDentalScanReader.h
   )
 
 #-----------------------------------------------------------------------------

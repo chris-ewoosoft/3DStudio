@@ -1,0 +1,2 @@
+decision_id,date,scope,cases_supported,known_defects,decision,rollback_plan,clinical_use_approved,signed_by,notes
+RD-000,2026-12-28,Nội bộ - chưa phát hành,Tất cả các phase 1-5 skeleton,Chưa build/verify trên máy thật; superbuild đang chạy,Chờ build + unit test xanh trước khi diễn tập,Mở gói cũ Open Inventor song song,Không,Chưa ký,Diễn tập chạy song song sẽ ghi ở RD-001 sau khi T031-T033 hoàn tất
