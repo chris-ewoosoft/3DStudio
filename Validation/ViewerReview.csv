@@ -1,0 +1,17 @@
+# Validation/ViewerReview.csv - T022 (plan 4.3).
+#
+# QA + bác sĩ ghi kết quả sau một vòng: mở CBCT -> vẽ cung -> đo -> vẽ ống thần
+# kinh -> lưu -> mở lại. Chỉ chuyển sang planning khi T002 đạt và không còn lỗi
+# sai hướng hoặc mất đối tượng.
+#
+# Trạng thái: PENDING - chờ build hoàn tất và có dữ liệu ca khử định danh.
+
+review_id,date,reviewer,case_id,step,result,issue,verdict
+VR-001,,,,Mở CBCT,PENDING,,Chưa đánh giá
+VR-002,,,,Vẽ cung răng,PENDING,,Chưa đánh giá
+VR-003,,,,Đo (độ dài/góc/diện tích),PENDING,,Chưa đánh giá
+VR-004,,,,Vẽ ống thần kinh,PENDING,,Chưa đánh giá
+VR-005,,,,Lưu,PENDING,,Chưa đánh giá
+VR-006,,,,Mở lại và đối tượng đầy đủ,PENDING,,Chưa đánh giá
+VR-007,,,,Không sai hướng / không mất đối tượng,PENDING,,Chưa đánh giá
+VR-SUMMARY,,,,Tổng kết,PENDING,,Chưa chuyển sang planning

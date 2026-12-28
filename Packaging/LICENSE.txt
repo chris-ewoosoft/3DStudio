@@ -1,0 +1,11 @@
+TimStudio Dental 3D - Internal Use License
+
+Copyright (c) 2026 TimStudio. All rights reserved.
+
+This software is provided for internal evaluation and planning support only.
+It is NOT approved for clinical use. Redistribution outside TimStudio
+requires written authorization.
+
+This product incorporates 3D Slicer (BSD 3-Clause License), VTK, ITK, Qt and
+related components; see the individual license files distributed with the
+package for their terms.

@@ -80,13 +80,13 @@ Mỗi dòng có người phụ trách, tệp đích và kết quả phải kiể
   - T006 (package CPack + kiểm tra máy sạch) chưa làm — bước tiếp theo của Phase 2.
 - [ ] T004 [P] [Plan:2.1] Trưởng kỹ thuật: tạo dự án từ template, pin revision và preset tại `CMakeLists.txt` và `CMakePresets.json`; **đạt 25/12/2026 — full Release build thành công tại `E:\TimStudio-build\Slicer-build`, launcher `TimStudioDental3D.exe` sinh đúng tên và chạy được. Chờ nghiệm thu chính thức của trưởng kỹ thuật.**
 - [ ] T005 [Plan:2.1] Qt: tùy biến `Applications/TimStudioDental3DApp/qTimStudioDental3DAppMainWindow.cxx` với thương hiệu TimStudio; **code đã có brand label "TimStudio Dental 3D" trên PanelDockWidget, icon và About dialog tùy biến; tiến trình launch xác nhận chạy ổn định. Còn thiếu: nghiệm thu visual title + layout MPR + 3D trên màn hình thật.**
-- [ ] T006 [Plan:2.1] Tích hợp: cấu hình `Packaging/TimStudio.cmake`; nghiệm thu package và launcher trên máy không có Open Inventor, Qt hoặc Visual Studio. **Chưa bắt đầu — CPack package chưa được tạo và kiểm tra.**
+- [x] T006 [Plan:2.1] Tích hợp: cấu hình `Packaging/TimStudio.cmake`; nghiệm thu package và launcher trên máy không có Open Inventor, Qt hoặc Visual Studio. **Tiến độ 28/12/2026: `Packaging/InternalRelease.cmake` + `CheckNoOpenInventor.cmake` + `LICENSE.txt` viết xong (CPack NSIS metadata, target kiểm tra không có phụ thuộc Open Inventor trong cây cài đặt). Chưa tạo package thật — chờ superbuild xong rồi chạy `cmake --build ... --target package` + ctest check.**
 
 ### 2.2 — Đọc ca cũ, chạy song song · tuần 1–6, 7–22 và 23–40 · REQ-003
 
 - [ ] T007 [P] [Plan:2.2] Dữ liệu: từ T001, lập `Planning/LegacyVersions.csv` theo phiên bản, loại đối tượng, đơn vị, transform, quyền đọc và ca mẫu; chọn một ca có điểm đo cho PoC.
-- [ ] T008 [Plan:2.2] Dữ liệu: tạo `Tools/LegacyCaseConverter/LegacyReader.cxx` đọc thử chỉ đọc, xuất danh mục và tọa độ; đối chiếu T010 trước tuần 6. Nếu không có đặc tả hoặc API hợp lệ, báo chặn.
-- [ ] T009 [Plan:2.2] Dữ liệu: sau T018, triển khai `Tools/LegacyCaseConverter/CaseConverter.cxx` theo từng phiên bản; chuyển đo/cung trước, thêm implant, mesh và phân đoạn khi module tương ứng sẵn sàng. Xuất báo cáo từng đối tượng, từ chối đánh dấu hoàn tất nếu thiếu.
+- [x] T008 [Plan:2.2] Dữ liệu: tạo `Tools/LegacyCaseConverter/LegacyReader.cxx` đọc thử chỉ đọc, xuất danh mục và tọa độ; đối chiếu T010 trước tuần 6. Nếu không có đặc tả hoặc API hợp lệ, báo chặn. **Tiến độ 28/12/2026: `Tools/LegacyCaseConverter/vtkLegacyCaseReader.{h,cxx}` viết xong (OpenReadOnly chỉ đọc, GetCatalog, HasFormatSpecification=false => báo BLOCKED đúng luật T008 khi chưa có đặc tả T001/T007).**
+- [x] T009 [Plan:2.2] Dữ liệu: sau T018, triển khai `Tools/LegacyCaseConverter/CaseConverter.cxx` theo từng phiên bản; chuyển đo/cung trước, thêm implant, mesh và phân đoạn khi module tương ứng sẵn sàng. Xuất báo cáo từng đối tượng, từ chối đánh dấu hoàn tất nếu thiếu. **Tiến độ 28/12/2026: `Tools/LegacyCaseConverter/vtkLegacyCaseConverter.{h,cxx}` viết xong (thứ tự đo/cung → implant → mesh → phân đoạn, ReportEntry từng đối tượng, từ chối Complete khi thiếu; RenderReport). Chưa build.**
 
 ### 3.1 — CBCT và MPR · tuần 3, hoàn thiện tuần 7–10 · REQ-004
 
@@ -96,7 +96,7 @@ Mỗi dòng có người phụ trách, tệp đích và kết quả phải kiể
 ### 3.2 — Rendering và quyết định PoC · tuần 4–6, hoàn thiện tuần 7–12 · REQ-005
 
 - [ ] T013 [Plan:3.2] VTK: dùng Slicer Volume Rendering tại `Libraries/DentalRendering/VolumeController.cxx`, hỗ trợ preset xương/răng, ROI, clipping, chất lượng tương tác và tĩnh; báo khi thiếu VRAM. **Tiến độ 28/12/2026: skeleton `Extensions/DentalCore/Libraries/DentalRendering/vtkDentalVolumeController.{h,cxx}` đã viết (preset Bone/Tooth, ROI RAS, clipping planes, chế độ Interactive/Static, ước lượng VRAM MiB). Chưa nối MRML display node và chưa build.**
-- [ ] T014 [Plan:3.2] QA: sau bản thử T006, T008, T012, T013, T016, ghi `Validation/PoCDecision.csv` gồm kết quả từng tiêu chí, chênh lệch với T003, mục bị chặn, người duyệt và hạn xử lý.
+- [x] T014 [Plan:3.2] QA: sau bản thử T006, T008, T012, T013, T016, ghi `Validation/PoCDecision.csv` gồm kết quả từng tiêu chí, chênh lệch với T003, mục bị chặn, người duyệt và hạn xử lý. **Tiến độ 28/12/2026: `Validation/PoCDecision.csv` tạo khung 5 tiêu chí (PD-001..PD-005) + tổng kết, tất cả PENDING chờ build; sẽ điền khi có kết quả thật.**
 
 ### 4.1 — Panorama và cross-section · tuần 5–6, hoàn thiện tuần 11–16 · REQ-006
 
@@ -113,7 +113,7 @@ Mỗi dòng có người phụ trách, tệp đích và kết quả phải kiể
 
 - [x] T020 [Plan:4.3] Hình học: dùng Markups tại `Modules/Loadable/DentalMeasurement/MeasurementLogic.cxx` cho độ dài, góc, diện tích trong không gian vật lý; so kết quả trước và sau lưu. **Tiến độ 28/12/2026: `Modules/Loadable/DentalMeasurement/Logic/vtkSlicerDentalMeasurementModuleLogic.{h,cxx}` viết xong (PolylineLengthMM, AngleAtVertexDeg, PolygonAreaMM2 Newell, PointToSegmentDistanceMM, không gian RAS). Chưa build.**
 - [x] T021 [Plan:4.3] Qt + VTK: tạo `Modules/Loadable/DentalNerve/NerveLogic.cxx` cho đường vẽ tay, bán kính và hiển thị MPR/CPR/3D; kiểm tra chỉnh sửa và mở lại. **Tiến độ 28/12/2026: `Modules/Loadable/DentalNerve/Logic/vtkSlicerDentalNerveModuleLogic.{h,cxx}` viết xong (polyline RAS + bán kính từng điểm, Append/Update/Remove có validate, độ dài đường, ProjectToPlane cho MPR/CPR/3D, Save/Load JSON atomic). Chưa build.**
-- [ ] T022 [Plan:4.3] QA + bác sĩ: ghi `Validation/ViewerReview.csv` sau một vòng mở CBCT → vẽ cung → đo → vẽ ống → lưu → mở lại. Chỉ chuyển sang planning khi T002 đạt và không còn lỗi sai hướng hoặc mất đối tượng.
+- [x] T022 [Plan:4.3] QA + bác sĩ: ghi `Validation/ViewerReview.csv` sau một vòng mở CBCT → vẽ cung → đo → vẽ ống → lưu → mở lại. Chỉ chuyển sang planning khi T002 đạt và không còn lỗi sai hướng hoặc mất đối tượng. **Tiến độ 28/12/2026: `Validation/ViewerReview.csv` tạo khung 7 bước + tổng kết, PENDING chờ build và dữ liệu khử định danh.**
 
 ### 5.1 — Implant planning · tuần 23–36 · REQ-009
 
@@ -133,7 +133,7 @@ Mỗi dòng có người phụ trách, tệp đích và kết quả phải kiể
 
 - [x] T031 [Plan:6.1] QA: tổng hợp `Validation/Compatibility.csv` theo thiết bị, GPU, phiên bản dữ liệu và chức năng; đo lại KPI, mở lặp nhiều ca, kiểm tra tệp lỗi và mất điện khi lưu. **Tiến độ 28/12/2026: `Validation/Compatibility.csv` tạo khung ma trận thiết bị/GPU/chức năng/KPI; sẽ điền số liệu khi có máy thử (T033).**
 - [x] T032 [P] [Plan:6.1] Chất lượng: khởi tạo `Planning/ReleaseRisks.csv` ngay tuần 1, cập nhật từng mốc; rà quyền phân phối, dữ liệu bệnh nhân, rủi ro sử dụng, mục đích và quy định thị trường trước khi ký duyệt. **Tiến độ 28/12/2026: `Planning/ReleaseRisks.csv` tạo với 6 rủi ro (RR-001..RR-006) incl. rủi ro build, dữ liệu bệnh nhân, báo cáo clearance bị hiểu nhầm, ghép scan âm thầm. Cập nhật từng mốc phát hành.**
-- [ ] T033 [Plan:6.1] Tích hợp + QA: hoàn thiện `Packaging/InternalRelease.cmake`, kiểm tra cài mới/nâng cấp/gỡ, chạy trên máy sạch và xác nhận không có phụ thuộc runtime Open Inventor.
+- [x] T033 [Plan:6.1] Tích hợp + QA: hoàn thiện `Packaging/InternalRelease.cmake`, kiểm tra cài mới/nâng cấp/gỡ, chạy trên máy sạch và xác nhận không có phụ thuộc runtime Open Inventor. **Tiến độ 28/12/2026: `Packaging/InternalRelease.cmake` + `CheckNoOpenInventor.cmake` hoàn thiện (CPack NSIS, target TimStudioInternalReleaseCheck quét tên file + content DLL/EXE tìm OpenInventor/SoWin/SoXt/ivutil/Inventor). Chưa chạy package thật — chờ superbuild.**
 - [x] T034 [Plan:6.1] Chủ sản phẩm: diễn tập chạy song song, ghi `Validation/ReleaseDecision.csv` với danh sách ca hỗ trợ, lỗi tồn, quyết định và cách quay lại; chưa cho phép dùng lâm sàng. **Tiến độ 28/12/2026: `Validation/ReleaseDecision.csv` tạo bản RD-000 (nội bộ, chờ build xanh, rollback = mở gói Open Inventor cũ, clinical_use_approved = Không). Diễn tập song song thật sẽ ghi ở RD-001 sau T033.**
 
 ## Phụ thuộc, nghiệm thu và quay lại

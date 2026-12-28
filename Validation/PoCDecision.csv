@@ -1,0 +1,15 @@
+# Validation/PoCDecision.csv - T014 (plan 3.2).
+#
+# QA ghi sau bản thử T006 (package), T008 (LegacyReader), T012 (build verify),
+# T013 (VolumeController), T016 (CPR reconstructor): kết quả từng tiêu chí,
+# chênh lệch với T003 (LegacyBaseline), mục bị chặn, người duyệt và hạn xử lý.
+#
+# Trạng thái: PENDING - các đầu vào (T006, T008, T012) chưa hoàn tất.
+
+decision_id,criterion,depends_on,result,delta_vs_T003,blocked_by,approver,due_date,notes
+PD-001,Package cài và chạy trên máy sạch,T006,PENDING,,,,,Chưa có bản build hoàn chỉnh
+PD-002,LegacyReader đọc được danh mục và tọa độ,T008,PENDING,,,,,Cần đặc tả định dạng ca cũ
+PD-003,Build verify các thư viện Dental*,T012,PENDING,,,,,Chờ superbuild xong
+PD-004,VolumeController nối MRML volume rendering,T013,PENDING,,,,,Code đã viết; chờ build
+PD-005,CPR reconstructor tái tạo đúng hình học,T016,PENDING,,,,,Unit test chờ chạy
+PD-SUMMARY,Tổng kết PoC,"T006,T008,T012,T013,T016",PENDING,,,,,Chưa ký duyệt
