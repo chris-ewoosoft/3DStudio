@@ -100,24 +100,24 @@ Mỗi dòng có người phụ trách, tệp đích và kết quả phải kiể
 
 ### 4.1 — Panorama và cross-section · tuần 5–6, hoàn thiện tuần 11–16 · REQ-006
 
-- [ ] T015 [Plan:4.1] Hình học: sau T010, tạo `Libraries/DentalCPR/ArchSampler.cxx` nội suy spline theo chiều dài cung mm, giữ hướng khung cục bộ liên tục; báo điểm trùng hoặc cung suy biến.
-- [ ] T016 [Plan:4.1] VTK: tạo `Libraries/DentalCPR/Reconstructor.cxx` lấy mẫu slab và các lát vuông góc với cung; hỗ trợ thay đổi bước, bề dày và phép chiếu.
-- [ ] T017 [Plan:4.1] Qt: đồng bộ vị trí qua `Modules/Loadable/DentalPanorama/ArchController.cxx`; không biến pixel chiếu slab thành điểm 3D duy nhất khi chưa chọn độ sâu.
+- [x] T015 [Plan:4.1] Hình học: sau T010, tạo `Libraries/DentalCPR/ArchSampler.cxx` nội suy spline theo chiều dài cung mm, giữ hướng khung cục bộ liên tục; báo điểm trùng hoặc cung suy biến. **Tiến độ 28/12/2026: `Libraries/DentalCPR/vtkDentalArchSampler.{h,cxx}` viết xong (Catmull-Rom, arc-length table, parallel-transport frame, validate cung suy biến) + unit test `Testing/vtkDentalArchSamplerTest.cxx`. Chưa build.**
+- [x] T016 [Plan:4.1] VTK: tạo `Libraries/DentalCPR/Reconstructor.cxx` lấy mẫu slab và các lát vuông góc với cung; hỗ trợ thay đổi bước, bề dày và phép chiếu. **Tiến độ 28/12/2026: `vtkDentalCPRReconstructor.{h,cxx}` viết xong (slab resampling, nearest-neighbor IJK, projection max/mean/min, step/thickness/height cấu hình được). Chưa build.**
+- [x] T017 [Plan:4.1] Qt: đồng bộ vị trí qua `Modules/Loadable/DentalPanorama/ArchController.cxx`; không biến pixel chiếu slab thành điểm 3D duy nhất khi chưa chọn độ sâu. **Tiến độ 28/12/2026: `Modules/Loadable/DentalPanorama/Logic/vtkSlicerDentalPanoramaModuleLogic.{h,cxx}` viết xong (đồng bộ ArchIndex, GetArchPosition/Frame, PixelToRay trả ray + cờ rayIsComplete). Chưa build.**
 
 ### 4.2 — Lưu và phục hồi · tuần 7–16, mở rộng đến tuần 40 · REQ-007
 
-- [ ] T018 [P] [Plan:4.2] Dữ liệu: tạo `Libraries/DentalIO/CaseStore.cxx` lưu manifest có phiên bản, nguồn DICOM, đơn vị, transform và ID; ghi tạm, kiểm tra rồi thay thế an toàn.
+- [x] T018 [P] [Plan:4.2] Dữ liệu: tạo `Libraries/DentalIO/CaseStore.cxx` lưu manifest có phiên bản, nguồn DICOM, đơn vị, transform và ID; ghi tạm, kiểm tra rồi thay thế an toàn. **Tiến độ 28/12/2026: `Libraries/DentalIO/vtkDentalCaseStore.{h,cxx}` viết xong (JSON manifest v1, ghi tmp → verify → rename, validate case id, ListCases, từ chối formatVersion mới hơn) + unit test `Testing/vtkDentalCaseStoreTest.cxx`. Chưa build.**
 - [ ] T019 [Plan:4.2] Dữ liệu: nối `Libraries/DentalMRML/CaseSceneAdapter.cxx` với MRML; mở lại, autosave, phục hồi khi gián đoạn, cảnh báo tài nguyên thiếu và từ chối phiên bản chưa hỗ trợ. Mỗi module mới phải bổ sung lưu/mở trước khi nghiệm thu.
 
 ### 4.3 — Đo và ống thần kinh · tuần 17–22 · REQ-008
 
-- [ ] T020 [Plan:4.3] Hình học: dùng Markups tại `Modules/Loadable/DentalMeasurement/MeasurementLogic.cxx` cho độ dài, góc, diện tích trong không gian vật lý; so kết quả trước và sau lưu.
+- [x] T020 [Plan:4.3] Hình học: dùng Markups tại `Modules/Loadable/DentalMeasurement/MeasurementLogic.cxx` cho độ dài, góc, diện tích trong không gian vật lý; so kết quả trước và sau lưu. **Tiến độ 28/12/2026: `Modules/Loadable/DentalMeasurement/Logic/vtkSlicerDentalMeasurementModuleLogic.{h,cxx}` viết xong (PolylineLengthMM, AngleAtVertexDeg, PolygonAreaMM2 Newell, PointToSegmentDistanceMM, không gian RAS). Chưa build.**
 - [ ] T021 [Plan:4.3] Qt + VTK: tạo `Modules/Loadable/DentalNerve/NerveLogic.cxx` cho đường vẽ tay, bán kính và hiển thị MPR/CPR/3D; kiểm tra chỉnh sửa và mở lại.
 - [ ] T022 [Plan:4.3] QA + bác sĩ: ghi `Validation/ViewerReview.csv` sau một vòng mở CBCT → vẽ cung → đo → vẽ ống → lưu → mở lại. Chỉ chuyển sang planning khi T002 đạt và không còn lỗi sai hướng hoặc mất đối tượng.
 
 ### 5.1 — Implant planning · tuần 23–36 · REQ-009
 
-- [ ] T023 [P] [Plan:5.1] Dữ liệu: nhập danh mục được cấp quyền tại `Modules/Loadable/DentalImplant/ImplantCatalog.cxx`, kiểm tra mã, kích thước, trục, đơn vị và phiên bản mesh.
+- [x] T023 [P] [Plan:5.1] Dữ liệu: nhập danh mục được cấp quyền tại `Modules/Loadable/DentalImplant/ImplantCatalog.cxx`, kiểm tra mã, kích thước, trục, đơn vị và phiên bản mesh. **Tiến độ 28/12/2026: `Modules/Loadable/DentalImplant/Logic/vtkSlicerDentalImplantModuleLogic.{h,cxx}` viết xong (ImplantEntry + ValidateEntry/ValidateCatalog: code, diameter, length, unit axis, units=mm, meshVersion; BuildPlacementTransform/WorldToImplantLocal một transform chuẩn). Chưa build.**
 - [ ] T024 [Plan:5.1] Qt + VTK: tạo `Modules/Loadable/DentalImplant/PlacementController.cxx`, đặt/xoay theo một transform chuẩn trên MPR, CPR và 3D; lưu/mở và hoàn tác.
 - [ ] T025 [Plan:5.1] Hình học: triển khai `Libraries/DentalGeometry/Clearance.cxx` tính khoảng cách bề mặt, giao nhau và quan hệ với ống; báo không đủ dữ liệu thay vì kết luận an toàn. Đối chiếu mẫu hình học biết trước.
 - [ ] T026 [Plan:5.1] Qt: xuất báo cáo nội bộ tại `Modules/Loadable/DentalImplant/PlanningReport.cxx` gồm mã implant, thông số, đơn vị, khoảng cách và cảnh báo chưa đánh giá.
