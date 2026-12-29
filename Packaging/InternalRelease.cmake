@@ -57,7 +57,10 @@ if(NOT TARGET TimStudioInternalReleaseCheck)
     DEPENDS "${TIMSTUDIO_OPENINVENTOR_CHECK_SCRIPT}"
     COMMENT "Checking packaged tree for Open Inventor runtime dependencies"
     VERBATIM)
-  add_dependencies(TimStudioInternalReleaseCheck ${PROJECT_NAME})
 endif()
 
 message(STATUS "TimStudio internal release: version ${TIMSTUDIO_RELEASE_VERSION} (${TIMSTUDIO_RELEASE_CHANNEL}), generator ${CPACK_GENERATOR}")
+
+# NOTE: the dependency TimStudioInternalReleaseCheck -> ${PROJECT_NAME} is
+# added at the end of the root CMakeLists.txt, after the Slicer sources have
+# created the main application target.

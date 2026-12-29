@@ -183,3 +183,9 @@ add_subdirectory(Tools)
 
 # Add Slicer sources
 add_subdirectory(${slicersources_SOURCE_DIR} ${slicersources_BINARY_DIR})
+
+# Now that the main application target exists, tie the internal release
+# check to it so building the app also runs the Open Inventor scan (T033).
+if(TARGET TimStudioInternalReleaseCheck AND TARGET ${PROJECT_NAME})
+  add_dependencies(TimStudioInternalReleaseCheck ${PROJECT_NAME})
+endif()
