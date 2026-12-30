@@ -1,0 +1,250 @@
+{
+  "package": "timstudio-ai-migration-knowledge",
+  "generated": "documentation build for Open Inventor -> TimStudio migration",
+  "verificationPolicy": "All entries verified against source headers in D:\\TimStudio. Skeleton classes are marked skeleton=true.",
+  "statistics": {
+    "publicClasses": 28,
+    "publicMethodEntries": 130,
+    "majorFunctionalModules": 13,
+    "openInventorMappingsVerified": 4,
+    "openInventorMappingsPartial": 22,
+    "openInventorMappingsUnsupportedOrGap": 5,
+    "skeletonClasses": 6,
+    "registeredCtestSuites": 6
+  },
+  "libraries": {
+    "DentalSupport": {
+      "exportMacro": "VTK_DENTAL_SUPPORT_EXPORT",
+      "classes": [
+        {
+          "name": "vtkDentalCoordinateService",
+          "header": "Libraries/DentalSupport/vtkDentalCoordinateService.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["VoxelToPhysical", "PhysicalToVoxel", "VoxelToRasMatrix", "LpsToRasDirectionCosines", "IsOrthonormal", "AreConsistent", "IsValidSpacing"]
+        },
+        {
+          "name": "vtkDentalAtomicFileWriter",
+          "header": "Libraries/DentalSupport/vtkDentalAtomicFileWriter.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["WriteAtomic", "WriteAtomicText", "GetLastErrorMessage"]
+        },
+        {
+          "name": "vtkDentalJsonFileIO",
+          "header": "Libraries/DentalSupport/vtkDentalJsonFileIO.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["SaveAtomic", "LoadText"]
+        }
+      ],
+      "headerOnly": ["vtkDentalJsonFields.h (namespace: ExtractStringField, ExtractNumberField, ExtractIntField, ExtractDoubleArray)"]
+    },
+    "DentalIO": {
+      "exportMacro": "VTK_DENTALIO_EXPORT",
+      "classes": [
+        {
+          "name": "vtkDentalScanReader",
+          "header": "Libraries/DentalIO/vtkDentalScanReader.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["Read", "ReadWithConfirmation", "GetUnitsConfirmed", "GetPoints", "GetTriangles", "GetDominantAxis"]
+        },
+        {
+          "name": "vtkDentalCaseStore",
+          "header": "Libraries/DentalIO/vtkDentalCaseStore.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["SaveManifest", "LoadManifest", "ListCases", "CaseExists"]
+        }
+      ]
+    },
+    "DentalCPR": {
+      "exportMacro": "VTK_DENTALCPR_EXPORT",
+      "classes": [
+        {
+          "name": "vtkDentalArchSampler",
+          "header": "Libraries/DentalCPR/vtkDentalArchSampler.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["SetControlPoints", "SampleArch", "GetArchLength", "ValidateArch"]
+        },
+        {
+          "name": "vtkDentalCPRReconstructor",
+          "header": "Libraries/DentalCPR/vtkDentalCPRReconstructor.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["SetInputVolume", "SetArchSampler", "Reconstruct"]
+        }
+      ]
+    },
+    "DentalGeometry": {
+      "exportMacro": "VTK_DENTALGEOMETRY_EXPORT",
+      "classes": [
+        {
+          "name": "vtkDentalClearance",
+          "header": "Libraries/DentalGeometry/vtkDentalClearance.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["SetImplantSurface", "SetReferenceSurface", "EvaluateClearance", "PointToSegmentDistanceMM", "MinPointSetDistanceMM", "SegmentsIntersect"]
+        }
+      ]
+    },
+    "DentalRegistration": {
+      "exportMacro": "VTK_DENTALREGISTRATION_EXPORT",
+      "classes": [
+        {
+          "name": "vtkDentalScanRegistration",
+          "header": "Libraries/DentalRegistration/vtkDentalScanRegistration.h",
+          "base": "vtkObject",
+          "skeleton": false,
+          "methods": ["SetMovingPoints", "SetFixedPoints", "AddLandmarkPair", "AddIndependentFiducial", "Register", "GetOriginalTransform", "GetIndependentErrorMM", "Undo"]
+        }
+      ]
+    },
+    "DentalRendering": {
+      "exportMacro": "VTK_DENTALRENDERING_EXPORT",
+      "classes": [
+        {
+          "name": "vtkDentalVolumeController",
+          "header": "Libraries/DentalRendering/vtkDentalVolumeController.h",
+          "base": "vtkObject",
+          "skeleton": true,
+          "pendingWiring": "T013 (renderer glue to vtkMRMLVolumeRenderingDisplayNode)",
+          "methods": ["ApplyPreset", "SetRoiBounds", "GetRoiBounds", "ClearRoi", "AddClippingPlane", "ClearClippingPlanes", "GetClippingPlaneCount", "SetQualityMode", "GetQualityMode", "EstimateVolumeVramMib", "FitsInVramBudget"]
+        }
+      ]
+    }
+  },
+  "modules": {
+    "DentalViewer": {
+      "logic": {
+        "name": "vtkSlicerDentalViewerModuleLogic",
+        "exportMacro": "VTK_SLICER_DENTALVIEWER_MODULE_LOGIC_EXPORT",
+        "skeleton": true,
+        "methods": ["SetCrosshairPosition", "SetSliceOffset", "SetWindowLevel", "SetSlab", "SetZoom", "IsOffsetInRange"]
+      },
+      "mrml": [
+        {
+          "name": "vtkMRMLDentalViewerNode",
+          "header": "Modules/Loadable/DentalViewer/MRML/vtkMRMLDentalViewerNode.h",
+          "base": "vtkMRMLNode",
+          "exportMacro": "VTK_SLICER_DENTALVIEWER_MODULE_MRML_EXPORT",
+          "methods": ["ReadXMLAttributes", "WriteXML", "Copy"],
+          "attributes": ["ShowArchCenterline(bool=false)", "ShowNervePath(bool=false)", "WindowWidth(int=1500)", "WindowLevel(int=300)", "ActiveVolumeName(char*)"]
+        },
+        {
+          "name": "vtkMRMLDentalViewerDisplayNode",
+          "header": "Modules/Loadable/DentalViewer/MRML/vtkMRMLDentalViewerDisplayNode.h",
+          "base": "vtkMRMLDisplayNode",
+          "methods": ["SetOverlayOpacity"],
+          "attributes": ["ShowArchOverlay(bool=true)", "OverlayOpacity(double=0.8, clamped [0,1])"]
+        }
+      ],
+      "qt": {
+        "name": "qSlicerDentalViewerModuleWidget",
+        "header": "Modules/Loadable/DentalViewer/qt/qSlicerDentalViewerModuleWidget.h",
+        "base": "qSlicerAbstractModuleWidget",
+        "exportMacro": "VTK_SLICER_DENTALVIEWER_MODULE_QT_EXPORT",
+        "methods": ["setMRMLScene", "setup", "enter", "exit"]
+      }
+    },
+    "DentalDICOM": {
+      "logic": {
+        "name": "vtkSlicerDentalDICOMModuleLogic",
+        "exportMacro": "VTK_SLICER_DENTALDICOM_MODULE_LOGIC_EXPORT",
+        "skeleton": true,
+        "pendingWiring": "T007 legacy sample data / DCMTK loading",
+        "methods": ["ValidateSeries", "IsSeriesLoadable"]
+      }
+    },
+    "DentalMeasurement": {
+      "logic": {
+        "name": "vtkSlicerDentalMeasurementModuleLogic",
+        "exportMacro": "VTK_SLICER_DENTALMEASUREMENT_MODULE_LOGIC_EXPORT",
+        "skeleton": false,
+        "methods": ["PolylineLengthMM", "AngleAtVertexDeg", "PolygonAreaMM2", "PointToSegmentDistanceMM"]
+      }
+    },
+    "DentalSegmentation": {
+      "logic": {
+        "name": "vtkSlicerDentalSegmentationModuleLogic",
+        "exportMacro": "VTK_SLICER_DENTALSEGMENTATION_MODULE_LOGIC_EXPORT",
+        "skeleton": true,
+        "methods": ["ThresholdSegment", "EditRegionSphere", "ExtractSurface", "SaveMask", "LoadMask"]
+      }
+    },
+    "DentalNerve": {
+      "logic": {
+        "name": "vtkSlicerDentalNerveModuleLogic",
+        "exportMacro": "VTK_SLICER_DENTALNERVE_MODULE_LOGIC_EXPORT",
+        "skeleton": true,
+        "methods": ["BeginPathway", "AppendPoint", "UpdatePoint", "RemovePoint", "GetPathway", "GetPathwayLengthMM", "ProjectToPlane", "Save", "Load"]
+      }
+    },
+    "DentalImplant": {
+      "logic": [
+        {
+          "name": "vtkSlicerDentalImplantModuleLogic",
+          "exportMacro": "VTK_SLICER_DENTALIMPLANT_MODULE_LOGIC_EXPORT",
+          "skeleton": false,
+          "methods": ["ValidateEntry", "ValidateCatalog", "BuildPlacementTransform", "WorldToImplantLocal"]
+        },
+        {
+          "name": "vtkSlicerDentalImplantPlacementController",
+          "methods": ["SetCatalog", "SetPlacement", "GetPlacementTransform", "GetPlacements", "RemovePlacement", "Undo", "Save", "Load"]
+        },
+        {
+          "name": "vtkSlicerDentalImplantPlanningReport",
+          "methods": ["SetPlacements", "SetClearanceResults", "Render", "WriteToFile"]
+        }
+      ]
+    },
+    "DentalPanorama": {
+      "logic": {
+        "name": "vtkSlicerDentalPanoramaModuleLogic",
+        "exportMacro": "VTK_SLICER_DENTALPANORAMA_MODULE_LOGIC_EXPORT",
+        "skeleton": false,
+        "methods": ["SetArchSampler", "GetArchPosition", "GetArchFrame", "PixelToRay"]
+      }
+    }
+  },
+  "application": {
+    "classes": [
+      {
+        "name": "qTimStudioDental3DAppMainWindow",
+        "header": "Applications/TimStudioDental3DApp/qTimStudioDental3DAppMainWindow.h",
+        "base": "qSlicerMainWindow",
+        "exportMacro": "Q_TIMSTUDIODENTAL3D_APP_EXPORT",
+        "slots": ["on_HelpAboutTimStudioDental3DAppAction_triggered"]
+      },
+      {
+        "name": "qAppStyle",
+        "header": "Applications/TimStudioDental3DApp/qAppStyle.h",
+        "base": "qSlicerStyle",
+        "methods": ["standardPalette", "drawComplexControl", "drawControl", "drawPrimitive", "tweakWidgetPalette", "polish"]
+      }
+    ]
+  },
+  "legacyTools": {
+    "buildFlag": "BUILD_LEGACY_CONVERTER (default OFF)",
+    "note": "No export macros; both classes derive from vtkObject (verified).",
+    "classes": [
+      {
+        "name": "vtkLegacyCaseReader",
+        "header": "Tools/LegacyCaseConverter/vtkLegacyCaseReader.h",
+        "base": "vtkObject",
+        "skeleton": true,
+        "blocking": "HasFormatSpecification() always false until T001/T007 format spec"
+      },
+      {
+        "name": "vtkLegacyCaseConverter",
+        "header": "Tools/LegacyCaseConverter/vtkLegacyCaseConverter.h",
+        "base": "vtkObject",
+        "skeleton": false,
+        "conversionOrder": ["measurements/arch", "implant", "mesh", "segmentation"]
+      }
+    ]
+  },
+  "pocRecommendation": "DentalViewer module (only complete MRML + display node + Qt widget chain)"
+}

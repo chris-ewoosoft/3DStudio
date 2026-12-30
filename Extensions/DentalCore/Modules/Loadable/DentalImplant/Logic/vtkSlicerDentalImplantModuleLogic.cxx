@@ -1,6 +1,7 @@
 #include "vtkSlicerDentalImplantModuleLogic.h"
 
 #include <vtkMath.h>
+#include <vtkObjectFactory.h>
 
 #include <cmath>
 #include <sstream>
@@ -81,7 +82,7 @@ void vtkSlicerDentalImplantModuleLogic::BuildPlacementTransform(const double pos
   for (int i = 0; i < 16; ++i) { matrix[i] = 0.0; }
   matrix[0] = matrix[5] = matrix[10] = matrix[15] = 1.0;
 
-  const double rad = vtkMath::DegreesToRadians(rotationZDeg);
+  const double rad = rotationZDeg * vtkMath::Pi() / 180.0;
   const double c = std::cos(rad);
   const double s = std::sin(rad);
 

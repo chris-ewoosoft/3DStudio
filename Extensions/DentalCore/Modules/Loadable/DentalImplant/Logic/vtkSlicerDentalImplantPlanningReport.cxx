@@ -1,5 +1,7 @@
 #include "vtkSlicerDentalImplantPlanningReport.h"
 
+#include <vtkObjectFactory.h>
+
 #include <algorithm>
 #include <fstream>
 #include <iomanip>

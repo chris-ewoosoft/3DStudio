@@ -1,0 +1,82 @@
+classDiagram
+    direction TB
+
+    class vtkObject { +New() +Register(_pb) +UnRegister(_pb) }
+    class vtkMRMLNode { }
+    class vtkMRMLDisplayNode { }
+    class qSlicerMainWindow { }
+    class qSlicerStyle { }
+    class qSlicerModuleModuleWidget { }
+
+    %% DentalSupport
+    class vtkDentalCoordinateService
+    class vtkDentalAtomicFileWriter
+    class vtkDentalJsonFileIO
+
+    %% DentalIO
+    class vtkDentalScanReader
+    class vtkDentalCaseStore
+
+    %% DentalCPR
+    class vtkDentalArchSampler
+    class vtkDentalCPRReconstructor
+
+    %% DentalGeometry
+    class vtkDentalClearance
+
+    %% DentalRegistration
+    class vtkDentalScanRegistration
+
+    %% DentalRendering
+    class vtkDentalVolumeController
+
+    %% Module logic
+    class vtkSlicerDentalViewerModuleLogic
+    class vtkSlicerDentalDICOMModuleLogic
+    class vtkSlicerDentalMeasurementModuleLogic
+    class vtkSlicerDentalSegmentationModuleLogic
+    class vtkSlicerDentalNerveModuleLogic
+    class vtkSlicerDentalImplantModuleLogic
+    class vtkSlicerDentalImplantPlacementController
+    class vtkSlicerDentalImplantPlanningReport
+    class vtkSlicerDentalPanoramaModuleLogic
+
+    %% MRML
+    class vtkMRMLDentalViewerNode
+    class vtkMRMLDentalViewerDisplayNode
+
+    %% Qt
+    class qSlicerDentalViewerModuleWidget
+    class qTimStudioDental3DAppMainWindow
+    class qAppStyle
+
+    %% Legacy tools
+    class vtkLegacyCaseReader
+    class vtkLegacyCaseConverter
+
+    vtkObject <|-- vtkDentalCoordinateService
+    vtkObject <|-- vtkDentalAtomicFileWriter
+    vtkObject <|-- vtkDentalJsonFileIO
+    vtkObject <|-- vtkDentalScanReader
+    vtkObject <|-- vtkDentalCaseStore
+    vtkObject <|-- vtkDentalArchSampler
+    vtkObject <|-- vtkDentalCPRReconstructor
+    vtkObject <|-- vtkDentalClearance
+    vtkObject <|-- vtkDentalScanRegistration
+    vtkObject <|-- vtkDentalVolumeController
+    vtkObject <|-- vtkSlicerDentalViewerModuleLogic
+    vtkObject <|-- vtkSlicerDentalDICOMModuleLogic
+    vtkObject <|-- vtkSlicerDentalMeasurementModuleLogic
+    vtkObject <|-- vtkSlicerDentalSegmentationModuleLogic
+    vtkObject <|-- vtkSlicerDentalNerveModuleLogic
+    vtkObject <|-- vtkSlicerDentalImplantModuleLogic
+    vtkObject <|-- vtkSlicerDentalImplantPlacementController
+    vtkObject <|-- vtkSlicerDentalImplantPlanningReport
+    vtkObject <|-- vtkSlicerDentalPanoramaModuleLogic
+    vtkObject <|-- vtkLegacyCaseReader
+    vtkObject <|-- vtkLegacyCaseConverter
+    vtkMRMLNode <|-- vtkMRMLDentalViewerNode
+    vtkMRMLDisplayNode <|-- vtkMRMLDentalViewerDisplayNode
+    qSlicerModuleModuleWidget <|-- qSlicerDentalViewerModuleWidget
+    qSlicerMainWindow <|-- qTimStudioDental3DAppMainWindow
+    qSlicerStyle <|-- qAppStyle

@@ -3,6 +3,7 @@
 #include "vtkDentalAtomicFileWriter.h"
 #include "vtkDentalJsonFields.h"
 
+#include <vtkObjectFactory.h>
 #include <vtkVersion.h>
 
 #include <algorithm>

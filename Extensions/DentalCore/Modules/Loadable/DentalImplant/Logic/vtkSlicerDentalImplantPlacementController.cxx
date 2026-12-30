@@ -4,6 +4,7 @@
 #include "vtkDentalJsonFields.h"
 
 #include <vtkNew.h>
+#include <vtkObjectFactory.h>
 
 #include <algorithm>
 #include <cmath>

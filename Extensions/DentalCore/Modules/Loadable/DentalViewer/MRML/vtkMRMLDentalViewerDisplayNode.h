@@ -21,6 +21,9 @@ public:
   vtkTypeMacro(vtkMRMLDentalViewerDisplayNode, vtkMRMLDisplayNode);
   void PrintSelf(ostream& os, vtkIndent indent) override;
 
+  vtkMRMLNode* CreateNodeInstance() override;
+  const char* GetNodeTagName() override { return "DentalViewerDisplay"; }
+
   //! Show/hide the dental arch overlay (default: true).
   vtkSetMacro(ShowArchOverlay, bool);
   vtkGetMacro(ShowArchOverlay, bool);
@@ -39,7 +42,7 @@ protected:
   //! Read node attributes from XML file.
   void ReadXMLAttributes(const char** atts) override;
   //! Write this MRML node as XML into stream.
-  void WriteXML(ostream& stream, int indent) const override;
+  void WriteXML(ostream& of, int indent) override;
   //! Copy the content of the specified node into this node.
   void Copy(vtkMRMLNode* node) override;
 

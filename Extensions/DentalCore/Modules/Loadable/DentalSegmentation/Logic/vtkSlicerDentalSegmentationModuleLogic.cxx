@@ -4,6 +4,7 @@
 
 #include <vtkMath.h>
 #include <vtkNew.h>
+#include <vtkObjectFactory.h>
 #include <vtkImageData.h>
 #include <vtkMarchingCubes.h>
 #include <vtkPolyData.h>
@@ -113,7 +114,7 @@ bool vtkSlicerDentalSegmentationModuleLogic::ExtractSurface(
 
   // Convert the label map to a vtkImageData for marching cubes.
   vtkNew<vtkImageData> image;
-  image->SetDimensions(dims[0], dims[1], dims[2], 1, 0);
+  image->SetDimensions(dims[0], dims[1], dims[2]);
   image->SetSpacing(spacing[0], spacing[1], spacing[2]);
   image->SetOrigin(originRAS[0], originRAS[1], originRAS[2]);
   image->AllocateScalars(VTK_UNSIGNED_CHAR, 1);
@@ -122,7 +123,7 @@ bool vtkSlicerDentalSegmentationModuleLogic::ExtractSurface(
   std::memcpy(scalars, labelMap.data(), expected);
 
   vtkNew<vtkMarchingCubes> mc;
-  mc->SetInputConnection(image->GetProducerPort());
+  mc->SetInputData(image);
   mc->SetValue(0, static_cast<double>(label));
   mc->Update();
 

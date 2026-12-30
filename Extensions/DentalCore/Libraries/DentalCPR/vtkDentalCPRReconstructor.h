@@ -22,8 +22,9 @@
 
 #include "vtkDentalCPRExport.h"
 
-class vtkImageData;
-class vtkDentalArchSampler;
+#include <vtkImageData.h>
+
+#include <vtkDentalArchSampler.h>
 
 class VTK_DENTALCPR_EXPORT vtkDentalCPRReconstructor : public vtkObject
 {
@@ -41,11 +42,11 @@ public:
   void PrintSelf(ostream& os, vtkIndent indent) override;
 
   /// Set the input volume (physical space; needs IJKToRAS direction).
-  void SetInputVolume(vtkImageData* volume);
+  vtkSetObjectMacro(InputVolume, vtkImageData);
   vtkGetObjectMacro(InputVolume, vtkImageData);
 
   /// Set the arch sampler providing the curve and frames.
-  void SetArchSampler(vtkDentalArchSampler* sampler);
+  vtkSetObjectMacro(ArchSampler, vtkDentalArchSampler);
   vtkGetObjectMacro(ArchSampler, vtkDentalArchSampler);
 
   /// Step between arch samples in mm (default 1.0).

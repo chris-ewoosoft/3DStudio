@@ -2,6 +2,7 @@
 #include "vtkDentalArchSampler.h"
 
 #include <vtkMath.h>
+#include <vtkObjectFactory.h>
 
 vtkStandardNewMacro(vtkSlicerDentalPanoramaModuleLogic);
 

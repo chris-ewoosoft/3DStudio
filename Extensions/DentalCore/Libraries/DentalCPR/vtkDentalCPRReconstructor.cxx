@@ -3,6 +3,7 @@
 
 #include <vtkImageData.h>
 #include <vtkMatrix4x4.h>
+#include <vtkObjectFactory.h>
 #include <vtkPointData.h>
 #include <vtkMath.h>
 
@@ -85,9 +86,7 @@ bool vtkDentalCPRReconstructor::Reconstruct(vtkImageData* output)
   output->SetDimensions(width, height, 1);
   output->SetSpacing(this->OutputSpacingMm[0], this->OutputSpacingMm[1], 1.0);
   output->SetOrigin(0.0, 0.0, 0.0);
-  output->SetNumberOfScalarComponents(1);
-  output->SetScalarTypeToDouble();
-  output->AllocateScalars();
+  output->AllocateScalars(VTK_DOUBLE, 1);
 
   // Volume geometry.
   vtkImageData* vol = this->InputVolume;
@@ -97,13 +96,9 @@ bool vtkDentalCPRReconstructor::Reconstruct(vtkImageData* output)
   vol->GetSpacing(spacing);
   double origin[3];
   vol->GetOrigin(origin);
-  vtkMatrix4x4* ijkToRas = vtkMatrix4x4::New();
-  vol->GetIJKToRASDirectionMatrix(ijkToRas);
-  // Inverse maps physical point -> IJK.
+  // rasToIjk maps physical (RAS) points -> IJK voxel indices.
   vtkMatrix4x4* rasToIjk = vtkMatrix4x4::New();
-  rasToIjk->DeepCopy(ijkToRas);
-  rasToIjk->Invert();
-  ijkToRas->Delete();
+  vol->GetPhysicalToIndexMatrix()->DeepCopy(rasToIjk);
 
   // Column buffer reused across columns.
   std::vector<double> column(static_cast<size_t>(height));
@@ -138,12 +133,9 @@ bool vtkDentalCPRReconstructor::ReconstructColumn(vtkImageData* volume,
   volume->GetDimensions(dims);
   double vs[3];
   volume->GetSpacing(vs);
+  // rasToIjk maps physical (RAS) points -> IJK voxel indices.
   vtkMatrix4x4* rasToIjk = vtkMatrix4x4::New();
-  vtkMatrix4x4* ijkToRas = vtkMatrix4x4::New();
-  volume->GetIJKToRASDirectionMatrix(ijkToRas);
-  rasToIjk->DeepCopy(ijkToRas);
-  rasToIjk->Invert();
-  ijkToRas->Delete();
+  volume->GetPhysicalToIndexMatrix()->DeepCopy(rasToIjk);
 
   // Walk the slab along the binormal (through-thickness axis) and, within
   // each slab point, walk the output height along the normal direction.
@@ -176,8 +168,9 @@ bool vtkDentalCPRReconstructor::ReconstructColumn(vtkImageData* volume,
       const double py = position[1] + normal[1] * hOffset + binormal[1] * along;
       const double pz = position[2] + normal[2] * hOffset + binormal[2] * along;
 
+      const double ras[4] = { px, py, pz, 1.0 };
       double ijk[4] = { 0.0, 0.0, 0.0, 1.0 };
-      rasToIjk->MultiplyPoint(px, py, pz, ijk);
+      rasToIjk->MultiplyPoint(ras, ijk);
       const int ii = static_cast<int>(std::floor(ijk[0]));
       const int jj = static_cast<int>(std::floor(ijk[1]));
       const int kk = static_cast<int>(std::floor(ijk[2]));

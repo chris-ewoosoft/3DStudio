@@ -5,6 +5,9 @@
 
 #include <vtkMath.h>
 
+#include <limits>
+#include <vtkObjectFactory.h>
+
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -115,7 +118,7 @@ void vtkSlicerDentalNerveModuleLogic::ProjectToPlane(
   // Build an orthonormal basis (u, v) of the plane.
   double n[3] = { normal[0], normal[1], normal[2] };
   const double nLen = std::sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);
-  if (nLen <= vtkMath::DoubleEpsilon())
+  if (nLen <= std::numeric_limits<double>::epsilon())
   {
     this->LastErrorMessage = "Plane normal is degenerate.";
     return;

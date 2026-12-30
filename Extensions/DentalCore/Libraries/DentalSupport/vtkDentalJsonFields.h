@@ -18,7 +18,6 @@
 
 #include <cstddef>
 #include <cstdlib>
-#include <exception>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -94,16 +93,10 @@ inline bool ExtractNumberField(const std::string& json, const std::string& key, 
   {
     ++p;
   }
-  try
-  {
-    size_t consumed = 0;
-    value = std::stod(json.substr(p), &consumed);
-    if (consumed == 0)
-    {
-      return false;
-    }
-  }
-  catch (const std::exception&)
+  const std::string num = json.substr(p);
+  char* end = nullptr;
+  value = std::strtod(num.c_str(), &end);
+  if (end == num.c_str())
   {
     return false;
   }
@@ -155,17 +148,10 @@ inline bool ExtractDoubleArray(const std::string& json, const std::string& key, 
     {
       continue;
     }
-    double v = 0.0;
-    try
-    {
-      size_t consumed = 0;
-      v = std::stod(token.substr(b, e - b + 1), &consumed);
-      if (consumed == 0)
-      {
-        return false;
-      }
-    }
-    catch (const std::exception&)
+    const std::string num = token.substr(b, e - b + 1);
+    char* end = nullptr;
+    const double v = std::strtod(num.c_str(), &end);
+    if (end == num.c_str())
     {
       return false;
     }

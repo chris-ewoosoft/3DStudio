@@ -1,6 +1,7 @@
 #include "vtkDentalScanRegistration.h"
 
 #include <vtkMath.h>
+#include <vtkObjectFactory.h>
 
 #include <algorithm>
 #include <cmath>
@@ -114,23 +115,19 @@ bool vtkDentalScanRegistration::LandmarkAlign(const std::vector<double>& movingP
     { H[2][0] + H[0][2], H[1][2] + H[2][1], H[1][1] - H[0][0] - H[2][2], H[0][1] - H[1][0] },
     { H[2][1] + H[1][2], H[0][2] - H[2][0], H[0][1] - H[1][0], H[2][2] - H[0][0] - H[1][1] } };
 
+  // JacobiN expects row pointers; eigenvectors come back column-wise.
+  double* kabschRows[4] = { kabsch[0], kabsch[1], kabsch[2], kabsch[3] };
   double eigenvalues[4];
   double eigenvectors[4][4];
-  vtkMath::SymmetricEigenAnalysis(4, &kabsch[0][0], eigenvalues, &eigenvectors[0][0]);
+  double* eigvecRows[4] = { eigenvectors[0], eigenvectors[1], eigenvectors[2], eigenvectors[3] };
+  vtkMath::JacobiN(kabschRows, 4, eigenvalues, eigvecRows);
 
-  // Largest eigenvalue's eigenvector is the rotation quaternion (w, x, y, z).
-  int best = 0;
-  for (int i = 1; i < 4; ++i)
-  {
-    if (eigenvalues[i] > eigenvalues[best])
-    {
-      best = i;
-    }
-  }
-  double q[4] = { eigenvectors[best][0], eigenvectors[best][1],
-                 eigenvectors[best][2], eigenvectors[best][3] };
+  // JacobiN returns eigenvectors column-wise; column 0 is the largest
+  // eigenvalue's eigenvector (w, x, y, z).
+  double q[4] = { eigenvectors[0][0], eigenvectors[1][0],
+                 eigenvectors[2][0], eigenvectors[3][0] };
   const double norm = std::sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]);
-  if (norm <= vtkMath::DoubleEpsilon())
+  if (norm <= std::numeric_limits<double>::epsilon())
   {
     this->LastErrorMessage = "Degenerate landmark configuration; cannot align.";
     return false;

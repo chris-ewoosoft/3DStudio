@@ -1,9 +1,11 @@
 #include "vtkDentalScanReader.h"
 
 #include <vtkNew.h>
+#include <vtkObjectFactory.h>
 #include <vtkSTLReader.h>
 #include <vtkPLYReader.h>
 #include <vtkOBJReader.h>
+#include <vtkPoints.h>
 #include <vtkPolyData.h>
 
 #include <algorithm>
@@ -152,8 +154,13 @@ bool vtkDentalScanReader::ReadPLY(const std::string& path)
     this->LastErrorMessage = "PLY reader produced no points: " + path;
     return false;
   }
-  this->Points.assign(poly->GetPoints()->GetPointer(0),
-                      poly->GetPoints()->GetPointer(0) + poly->GetPoints()->GetNumberOfTuples() * 3);
+  vtkPoints* ptsObj = poly->GetPoints();
+  const vtkIdType nPts = ptsObj ? ptsObj->GetNumberOfPoints() : 0;
+  this->Points.resize(static_cast<size_t>(nPts) * 3);
+  for (vtkIdType i = 0; i < nPts; ++i)
+  {
+    ptsObj->GetPoint(i, &this->Points[static_cast<size_t>(i) * 3]);
+  }
   this->Triangles.clear();
   vtkIdType npts = 0;
   const vtkIdType* pts = nullptr;
@@ -184,8 +191,13 @@ bool vtkDentalScanReader::ReadOBJ(const std::string& path)
     this->LastErrorMessage = "OBJ reader produced no points: " + path;
     return false;
   }
-  this->Points.assign(poly->GetPoints()->GetPointer(0),
-                      poly->GetPoints()->GetPointer(0) + poly->GetPoints()->GetNumberOfTuples() * 3);
+  vtkPoints* ptsObj = poly->GetPoints();
+  const vtkIdType nPts = ptsObj ? ptsObj->GetNumberOfPoints() : 0;
+  this->Points.resize(static_cast<size_t>(nPts) * 3);
+  for (vtkIdType i = 0; i < nPts; ++i)
+  {
+    ptsObj->GetPoint(i, &this->Points[static_cast<size_t>(i) * 3]);
+  }
   this->Triangles.clear();
   vtkIdType npts = 0;
   const vtkIdType* pts = nullptr;

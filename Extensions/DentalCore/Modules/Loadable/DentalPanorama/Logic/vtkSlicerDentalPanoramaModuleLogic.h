@@ -22,7 +22,7 @@
 
 #include "vtkSlicerDentalPanoramaModuleLogicExport.h"
 
-class vtkDentalArchSampler;
+#include <vtkDentalArchSampler.h>
 
 class VTK_SLICER_DENTALPANORAMA_MODULE_LOGIC_EXPORT vtkSlicerDentalPanoramaModuleLogic : public vtkObject
 {
@@ -31,7 +31,7 @@ public:
   vtkTypeMacro(vtkSlicerDentalPanoramaModuleLogic, vtkObject);
   void PrintSelf(ostream& os, vtkIndent indent) override;
 
-  void SetArchSampler(vtkDentalArchSampler* sampler);
+  vtkSetObjectMacro(ArchSampler, vtkDentalArchSampler);
   vtkGetObjectMacro(ArchSampler, vtkDentalArchSampler);
 
   /// Current arch sample index (clamped to the sampled range).

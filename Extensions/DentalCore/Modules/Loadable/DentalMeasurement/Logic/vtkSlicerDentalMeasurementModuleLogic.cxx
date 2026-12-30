@@ -1,8 +1,10 @@
 #include "vtkSlicerDentalMeasurementModuleLogic.h"
 
 #include <vtkMath.h>
+#include <vtkObjectFactory.h>
 
 #include <cmath>
+#include <limits>
 
 vtkStandardNewMacro(vtkSlicerDentalMeasurementModuleLogic);
 
@@ -63,7 +65,7 @@ double vtkSlicerDentalMeasurementModuleLogic::AngleAtVertexDeg(const double a[3]
   const double v[3] = { c[0] - b[0], c[1] - b[1], c[2] - b[2] };
   const double lu = std::sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]);
   const double lv = std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
-  if (lu < vtkMath::Epsilon() || lv < vtkMath::Epsilon())
+  if (lu < std::numeric_limits<double>::epsilon() || lv < std::numeric_limits<double>::epsilon())
   {
     this->LastErrorMessage = "Degenerate angle (coincident points).";
     return -1.0;
@@ -103,7 +105,7 @@ double vtkSlicerDentalMeasurementModuleLogic::PolygonAreaMM2(const std::vector<d
     }
   }
   const double len = std::sqrt(normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]);
-  if (len < vtkMath::Epsilon())
+  if (len < std::numeric_limits<double>::epsilon())
   {
     this->LastErrorMessage = "Degenerate polygon (zero area normal).";
     return -1.0;
@@ -131,7 +133,7 @@ double vtkSlicerDentalMeasurementModuleLogic::PointToSegmentDistanceMM(const dou
   const double ab[3] = { b[0] - a[0], b[1] - a[1], b[2] - a[2] };
   const double ap[3] = { p[0] - a[0], p[1] - a[1], p[2] - a[2] };
   const double lab2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2];
-  if (lab2 < vtkMath::Epsilon() * vtkMath::Epsilon())
+  if (lab2 < std::numeric_limits<double>::epsilon() * std::numeric_limits<double>::epsilon())
   {
     // a == b: distance to the point.
     return std::sqrt(ap[0] * ap[0] + ap[1] * ap[1] + ap[2] * ap[2]);

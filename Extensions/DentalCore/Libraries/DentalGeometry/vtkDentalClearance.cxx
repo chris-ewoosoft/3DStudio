@@ -1,6 +1,7 @@
 #include "vtkDentalClearance.h"
 
 #include <vtkMath.h>
+#include <vtkObjectFactory.h>
 
 #include <algorithm>
 #include <cmath>
@@ -61,7 +62,7 @@ double vtkDentalClearance::PointToSegmentDistanceMM(const double point[3],
   const double apz = point[2] - a[2];
   const double abLenSq = abx * abx + aby * aby + abz * abz;
   double t = 0.0;
-  if (abLenSq > vtkMath::DoubleEpsilon())
+  if (abLenSq > std::numeric_limits<double>::epsilon())
   {
     t = (apx * abx + apy * aby + apz * abz) / abLenSq;
     t = std::min(1.0, std::max(0.0, t));
@@ -140,14 +141,14 @@ vtkDentalClearance::Result vtkDentalClearance::EvaluateClearance() const
 
   if (this->ImplantPointsLocal.size() < 3 || (this->ImplantPointsLocal.size() % 3) != 0)
   {
-    result.Status = Result::InvalidInput;
+    result.Status = InvalidInput;
     result.Message = "Implant surface is empty or malformed.";
     this->LastErrorMessage = result.Message;
     return result;
   }
   if (this->ReferencePointsWorld.size() < 3 || (this->ReferencePointsWorld.size() % 3) != 0)
   {
-    result.Status = Result::InsufficientData;
+    result.Status = InsufficientData;
     result.Message = "Reference surface is empty; cannot evaluate clearance.";
     this->LastErrorMessage = result.Message;
     return result;
@@ -169,7 +170,7 @@ vtkDentalClearance::Result vtkDentalClearance::EvaluateClearance() const
   const bool hasTriangles = (this->ReferenceTriangles.size() >= 3) && (this->ReferenceTriangles.size() % 3) == 0;
   if (!hasTriangles)
   {
-    result.Status = Result::InsufficientData;
+    result.Status = InsufficientData;
     result.Message = "Clearance computed from point sets only; reference surface has no "
                     "triangle connectivity, so intersection could NOT be evaluated. "
                     "Do not treat this as a safety conclusion.";
@@ -210,7 +211,7 @@ vtkDentalClearance::Result vtkDentalClearance::EvaluateClearance() const
   }
 
   result.Intersects = intersects;
-  result.Status = Result::Ok;
+  result.Status = Ok;
   result.Message = intersects
     ? "Implant surface intersects the reference surface."
     : "No intersection detected between sampled surfaces; verify mesh resolution.";

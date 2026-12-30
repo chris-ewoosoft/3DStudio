@@ -1,6 +1,7 @@
 #include "vtkDentalArchSampler.h"
 
 #include <vtkMath.h>
+#include <vtkObjectFactory.h>
 #include <vtkPoints.h>
 #include <vtkVersion.h>
 
@@ -146,7 +147,7 @@ bool vtkDentalArchSampler::BuildSpline()
   }
   // ArcLengthTable[k] holds the cumulative arc length (mm) at parameter
   // u_k = k / ArcLengthTableSize, for k = 0..ArcLengthTableSize.
-  this->ArchLengthTable.assign(static_cast<size_t>(ArcLengthTableSize) + 1, 0.0);
+  this->ArcLengthTable.assign(static_cast<size_t>(ArcLengthTableSize) + 1, 0.0);
   this->ArchLength = 0.0;
   double prevPoint[3];
   this->EvaluateSpline(0.0, prevPoint, nullptr);

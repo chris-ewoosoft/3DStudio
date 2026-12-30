@@ -1,13 +1,31 @@
 #include "vtkMRMLDentalViewerDisplayNode.h"
 
+#include <vtkCommand.h>
 #include <vtkIndent.h>
 #include <vtkMath.h>
-#include <vtkStringMatch.h>
+#include <vtkObjectFactory.h>
+#include <cstring>
+#include <string>
 
+#include <cmath>
 #include <cstdio>
+
+namespace
+{
+// True when the attribute token starts with the given "Name=" prefix.
+bool starts_with(const char* atts, const char* prefix)
+{
+  return atts && std::strncmp(atts, prefix, std::strlen(prefix)) == 0;
+}
+} // namespace
 
 //-----------------------------------------------------------------------------
 vtkStandardNewMacro(vtkMRMLDentalViewerDisplayNode);
+
+vtkMRMLNode* vtkMRMLDentalViewerDisplayNode::CreateNodeInstance()
+{
+  return vtkMRMLDentalViewerDisplayNode::New();
+}
 
 //-----------------------------------------------------------------------------
 vtkMRMLDentalViewerDisplayNode::vtkMRMLDentalViewerDisplayNode()
@@ -30,7 +48,7 @@ void vtkMRMLDentalViewerDisplayNode::SetOverlayOpacity(double opacity)
   {
     opacity = 1.0;
   }
-  if (vtkMath::NearlyEqual(this->OverlayOpacity, opacity))
+  if (std::fabs(this->OverlayOpacity - opacity) < 1e-9)
   {
     return;
   }
@@ -48,13 +66,13 @@ void vtkMRMLDentalViewerDisplayNode::ReadXMLAttributes(const char** atts)
   // Read custom display node attributes.
   while (*atts)
   {
-    if (vtkStringMatch(*atts, "ShowArchOverlay="))
+    if (starts_with(*atts, "ShowArchOverlay="))
     {
       int value = 1;
       sscanf(*atts, "ShowArchOverlay=%d", &value);
       this->ShowArchOverlay = (value != 0);
     }
-    else if (vtkStringMatch(*atts, "OverlayOpacity="))
+    else if (starts_with(*atts, "OverlayOpacity="))
     {
       double value = this->OverlayOpacity;
       sscanf(*atts, "OverlayOpacity=%lf", &value);
@@ -65,7 +83,7 @@ void vtkMRMLDentalViewerDisplayNode::ReadXMLAttributes(const char** atts)
 }
 
 //-----------------------------------------------------------------------------
-void vtkMRMLDentalViewerDisplayNode::WriteXML(ostream& of, int indent) const
+void vtkMRMLDentalViewerDisplayNode::WriteXML(ostream& of, int indent)
 {
   this->Superclass::WriteXML(of, indent);
   vtkIndent ind(indent);

@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph AppLayer["Application layer — Applications/TimStudioDental3DApp"]
+        MAIN["Main.cxx<br/>(qSlicerApplicationHelper bootstrap)"]
+        MW["qTimStudioDental3DAppMainWindow<br/>: qSlicerMainWindow"]
+        STYLE["qAppStyle : qSlicerStyle"]
+    end
+    subgraph ExtLayer["Extension layer — Extensions/DentalCore"]
+        subgraph MRMLNode["MRML nodes (DentalViewer)"]
+            NODE["vtkMRMLDentalViewerNode"]
+            DN["vtkMRMLDentalViewerDisplayNode"]
+        end
+        subgraph Logic["Module logic"]
+            L1["vtkSlicerDentalViewerModuleLogic"]
+            L2["vtkSlicerDentalDICOMModuleLogic"]
+            L3["vtkSlicerDentalMeasurementModuleLogic"]
+            L4["vtkSlicerDentalSegmentationModuleLogic"]
+            L5["vtkSlicerDentalNerveModuleLogic"]
+            L6["vtkSlicerDentalImplantModuleLogic<br/>+ PlacementController + PlanningReport"]
+            L7["vtkSlicerDentalPanoramaModuleLogic"]
+        end
+        subgraph QT["Qt widgets"]
+            W["qSlicerDentalViewerModuleWidget<br/>: qSlicerModuleModuleWidget"]
+        end
+        subgraph Libs["Support libraries"]
+            SUP["DentalSupport"]
+            IO["DentalIO"]
+            CPR["DentalCPR"]
+            GEO["DentalGeometry"]
+            REG["DentalRegistration"]
+            REN["DentalRendering"]
+        end
+    end
+    subgraph SlicerLayer["Slicer platform (pinned 5.12.4)"]
+        SCENE["vtkMRMLScene"]
+        VOLNODE["vtkMRMLVolumeNode / VolumeRendering nodes"]
+        MODELN["vtkMRMLModelNode / DisplayNode"]
+        INTERACT["vtkGenericOpenGLRenderWindow + vtkInteractorStyle"]
+    end
+    MAIN --> MW
+    MW --> SCENE
+    MW --> W
+    W --> NODE
+    W --> DN
+    L1 --> SUP
+    L6 --> CPR
+    L7 --> CPR
+    NODE --> SCENE
+    DN --> SCENE
+    VOLNODE --> INTERACT
+    MODELN --> INTERACT

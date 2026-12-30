@@ -1,0 +1,10 @@
+flowchart LR
+    DICOM["DICOM series<br/>(validated by DentalDICOM logic)"] --> VOL["vtkMRMLScalarVolumeNode"]
+    VOL --> VRN["vtkMRMLVolumeRenderingDisplayNode<br/>+ vtkMRMLVolumePropertyNode (transfer function)"]
+    CTRL["vtkDentalVolumeController<br/>(presets W/L, ROI, clip planes, quality)<br/>[PENDING WIRING T013]"] -.-> VRN
+    MESH["vtkDentalScanReader (STL/PLY/OBJ)"] --> MODEL["vtkMRMLModelNode + DisplayNode"]
+    ARCH["vtkDentalArchSampler"] --> CPR["vtkDentalCPRReconstructor"] --> PANO["Panorama vtkImageData"]
+    CPRV["vtkMRMLDentalViewerNode/DisplayNode"] --> QT["qSlicerDentalViewerModuleWidget"]
+    VRN --> REN["vtkRenderer (OpenGL2)"]
+    MODEL --> REN
+    PANO --> REN

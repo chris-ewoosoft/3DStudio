@@ -1,13 +1,27 @@
 #include "vtkMRMLDentalViewerNode.h"
 
 #include <vtkIndent.h>
-#include <vtkStringMatch.h>
+#include <vtkObjectFactory.h>
 
 #include <cstdio>
 #include <cstring>
 
+namespace
+{
+// True when the attribute token starts with the given "Name=" prefix.
+bool starts_with(const char* atts, const char* prefix)
+{
+  return atts && std::strncmp(atts, prefix, std::strlen(prefix)) == 0;
+}
+} // namespace
+
 //-----------------------------------------------------------------------------
 vtkStandardNewMacro(vtkMRMLDentalViewerNode);
+
+vtkMRMLNode* vtkMRMLDentalViewerNode::CreateNodeInstance()
+{
+  return vtkMRMLDentalViewerNode::New();
+}
 
 //-----------------------------------------------------------------------------
 vtkMRMLDentalViewerNode::vtkMRMLDentalViewerNode()
@@ -40,31 +54,31 @@ void vtkMRMLDentalViewerNode::ReadXMLAttributes(const char** atts)
   // Read custom node attributes.
   while (*atts)
   {
-    if (vtkStringMatch(*atts, "ShowArchCenterline="))
+    if (starts_with(*atts, "ShowArchCenterline="))
     {
       int value = 0;
       sscanf(*atts, "ShowArchCenterline=%d", &value);
       this->ShowArchCenterline = (value != 0);
     }
-    else if (vtkStringMatch(*atts, "ShowNervePath="))
+    else if (starts_with(*atts, "ShowNervePath="))
     {
       int value = 0;
       sscanf(*atts, "ShowNervePath=%d", &value);
       this->ShowNervePath = (value != 0);
     }
-    else if (vtkStringMatch(*atts, "WindowWidth="))
+    else if (starts_with(*atts, "WindowWidth="))
     {
       double value = this->WindowWidth;
       sscanf(*atts, "WindowWidth=%lf", &value);
       this->WindowWidth = value;
     }
-    else if (vtkStringMatch(*atts, "WindowLevel="))
+    else if (starts_with(*atts, "WindowLevel="))
     {
       double value = this->WindowLevel;
       sscanf(*atts, "WindowLevel=%lf", &value);
       this->WindowLevel = value;
     }
-    else if (vtkStringMatch(*atts, "ActiveVolumeName="))
+    else if (starts_with(*atts, "ActiveVolumeName="))
     {
       const char* value = *atts + std::strlen("ActiveVolumeName=");
       this->SetActiveVolumeName(value);
@@ -74,7 +88,7 @@ void vtkMRMLDentalViewerNode::ReadXMLAttributes(const char** atts)
 }
 
 //-----------------------------------------------------------------------------
-void vtkMRMLDentalViewerNode::WriteXML(ostream& of, int indent) const
+void vtkMRMLDentalViewerNode::WriteXML(ostream& of, int indent)
 {
   this->Superclass::WriteXML(of, indent);
   vtkIndent ind(indent);
